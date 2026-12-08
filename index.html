@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPI IPA Kelas 8 - Sistem Ekskresi Manusia | Erwin Ariyanto, S.Pd</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk sentuhan komik ilmiah modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            posterBg: '#F6F1E3',
+            posterCard: '#FFFDF7',
+            navyDark: '#1E354D',
+            navyMid: '#2B4C6F',
+            goldBanner: '#F5C469',
+            ginjalBlue: '#2A6F97',
+            ginjalLight: '#E3F2FA',
+            paruTeal: '#2E7D73',
+            paruLight: '#E2F4F1',
+            hatiRed: '#B84A39',
+            hatiLight: '#FBEAE7',
+            kulitOrange: '#D97724',
+            kulitLight: '#FDF0E1',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'sans-serif'],
+          },
+          boxShadow: {
+            poster: '0 6px 0 #1E354D',
+            posterSm: '0 3px 0 #1E354D',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F1E3;
+      background-image: radial-gradient(#dcd3bd 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #1E354D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    .poster-border {
+      border: 3px solid #1E354D;
+    }
+
+    .poster-btn {
+      border: 3px solid #1E354D;
+      box-shadow: 0 4px 0 #1E354D;
+      transition: all 0.12s ease;
+    }
+    .poster-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1E354D;
+    }
+
+    .tab-active {
+      background-color: #F5C469 !important;
+      color: #1E354D !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 #1E354D;
+    }
+
+    /* Animasi tarik tambang */
+    @keyframes bounceRope {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .rope-animate {
+      animation: bounceRope 0.6s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar untuk PID */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDE5D0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E354D;
+      border-radius: 9999px;
+    }
+
+    /* Print styling untuk cetak nilai & refleksi */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: white !important;
+      }
+      .print-area {
+        box-shadow: none !important;
+        border: 2px solid #000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== MODAL NOTIFIKASI KUSTOM (PENGGANTI ALERT) ==================== -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-posterCard poster-border rounded-3xl max-w-md w-full p-6 shadow-poster text-center transform transition-all">
+      <div id="modalIcon" class="w-16 h-16 mx-auto mb-3 rounded-2xl flex items-center justify-center text-3xl bg-goldBanner poster-border">
+        🔔
+      </div>
+      <h3 id="modalTitle" class="font-display text-2xl font-bold text-navyDark mb-2">Informasi</h3>
+      <p id="modalMessage" class="text-slate-700 font-medium mb-6 leading-relaxed"></p>
+      <button onclick="closeModal()" class="poster-btn w-full py-3.5 px-6 rounded-2xl bg-navyDark text-white font-bold text-lg hover:bg-navyMid cursor-pointer">
+        Mengerti
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN 1: LOGIN / GERBANG MASUK SISWA ==================== -->
+  <section id="loginScreen" class="flex-1 flex items-center justify-center p-4 md:p-8">
+    <div class="max-w-4xl w-full bg-posterCard poster-border rounded-3xl shadow-poster overflow-hidden">
+      <!-- Banner Atas Poster -->
+      <div class="bg-navyDark text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2 border-b-4 border-navyDark">
+        <span class="px-4 py-1 rounded-full bg-goldBanner text-navyDark font-extrabold text-xs md:text-sm tracking-wider uppercase">
+          Mata Pelajaran: IPA • Kelas VIII Semester 1
+        </span>
+        <span class="text-xs md:text-sm font-semibold text-amber-200">
+          SMPN 1 Kelumpang Barat • Papan Interaktif Digital (PID)
+        </span>
+      </div>
+
+      <div class="p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Kolom Ilustrasi & Judul -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-goldBanner poster-border rounded-2xl p-5 shadow-posterSm">
+            <h1 class="font-display text-3xl md:text-4xl font-bold text-navyDark leading-tight">
+              SISTEM EKSKRESI MANUSIA
+            </h1>
+            <p class="mt-2 font-bold text-navyDark/90 text-sm md:text-base">
+              Bagaimana Tubuh Membuang Zat Sisa & Racun untuk Menjaga Homeostasis!
+            </p>
+          </div>
+
+          <!-- Ilustrasi SVG 4 Organ Ringkas -->
+          <div class="bg-white poster-border rounded-2xl p-4">
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="p-2 rounded-xl bg-ginjalLight border-2 border-ginjalBlue">
+                <div class="text-2xl mb-1">🫘</div>
+                <div class="font-bold text-xs text-ginjalBlue">Ginjal</div>
+                <div class="text-[10px] text-slate-600">Urine</div>
+              </div>
+              <div class="p-2 rounded-xl bg-paruLight border-2 border-paruTeal">
+                <div class="text-2xl mb-1">🫁</div>
+                <div class="font-bold text-xs text-paruTeal">Paru-Paru</div>
+                <div class="text-[10px] text-slate-600">CO₂ + H₂O</div>
+              </div>
+              <div class="p-2 rounded-xl bg-hatiLight border-2 border-hatiRed">
+                <div class="text-2xl mb-1">🤎</div>
+                <div class="font-bold text-xs text-hatiRed">Hati</div>
+                <div class="text-[10px] text-slate-600">Empedu</div>
+              </div>
+              <div class="p-2 rounded-xl bg-kulitLight border-2 border-kulitOrange">
+                <div class="text-2xl mb-1">💧</div>
+                <div class="font-bold text-xs text-kulitOrange">Kulit</div>
+                <div class="text-[10px] text-slate-600">Keringat</div>
+              </div>
+            </div>
+            <p class="mt-3 text-xs text-center text-slate-600 font-medium">
+              Dilengkapi Materi Interaktif, Game Edukasi 1 & 2 Layar PID, Latihan Soal, dan Refleksi.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 border-2 border-amber-300">
+            <div class="w-11 h-11 rounded-xl bg-navyDark text-goldBanner flex items-center justify-center font-display font-bold text-lg shrink-0">
+              EA
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase text-slate-500">Penyusun Media Pembelajaran</div>
+              <div class="font-extrabold text-navyDark">Erwin Ariyanto, S.Pd</div>
+              <div class="text-xs font-semibold text-slate-600">Guru IPA • SMPN 1 Kelumpang Barat</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Form Login Siswa -->
+        <div class="lg:col-span-6 bg-white poster-border rounded-3xl p-6 md:p-7 shadow-posterSm">
+          <div class="flex items-center gap-2 mb-5">
+            <span class="w-9 h-9 rounded-xl bg-navyDark text-white flex items-center justify-center font-bold">🎓</span>
+            <div>
+              <h2 class="font-display text-2xl font-bold text-navyDark">Gerbang Masuk Siswa</h2>
+              <p class="text-xs text-slate-500 font-medium">Silakan isi data dirimu sebelum memulai pembelajaran</p>
+            </div>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+            <!-- Input Nama -->
+            <div>
+              <label for="studentName" class="block text-sm font-extrabold text-navyDark mb-1.5">
+                1. Nama Lengkap Siswa
+              </label>
+              <input
+                type="text"
+                id="studentName"
+                placeholder="Ketik nama lengkapmu di sini..."
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-navyDark bg-posterBg/50 font-semibold text-navyDark focus:outline-none focus:ring-4 focus:ring-goldBanner text-base"
+                required
+              />
+            </div>
+
+            <!-- Pilihan Kelas (7A, 7B, 7C - Ramah Sentuh PID) -->
+            <div>
+              <label class="block text-sm font-extrabold text-navyDark mb-1.5">
+                2. Pilih Kelas
+              </label>
+              <div class="grid grid-cols-3 gap-3" id="classSelector">
+                <button type="button" onclick="selectClass('7A')" data-class="7A"
+                  class="class-btn poster-btn py-3.5 rounded-2xl bg-white font-display text-xl font-bold text-navyDark hover:bg-goldBanner/40 cursor-pointer">
+                  7A
+                </button>
+                <button type="button" onclick="selectClass('7B')" data-class="7B"
+                  class="class-btn poster-btn py-3.5 rounded-2xl bg-white font-display text-xl font-bold text-navyDark hover:bg-goldBanner/40 cursor-pointer">
+                  7B
+                </button>
+                <button type="button" onclick="selectClass('7C')" data-class="7C"
+                  class="class-btn poster-btn py-3.5 rounded-2xl bg-white font-display text-xl font-bold text-navyDark hover:bg-goldBanner/40 cursor-pointer">
+                  7C
+                </button>
+              </div>
+              <input type="hidden" id="studentClass" value="" />
+            </div>
+
+            <!-- Pilihan Nomor Absen 1 - 27 -->
+            <div>
+              <label for="studentAbsen" class="block text-sm font-extrabold text-navyDark mb-1.5">
+                3. Nomor Absen (1 – 27)
+              </label>
+              <select
+                id="studentAbsen"
+                class="w-full px-4 py-3.5 rounded-2xl border-2 border-navyDark bg-posterBg/50 font-bold text-navyDark focus:outline-none focus:ring-4 focus:ring-goldBanner text-base cursor-pointer"
+                required
+              >
+                <option value="">-- Pilih Nomor Absen --</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="poster-btn w-full mt-2 py-4 px-6 rounded-2xl bg-navyDark hover:bg-navyMid text-goldBanner font-display text-xl font-bold tracking-wide flex items-center justify-center gap-3 cursor-pointer"
+            >
+              <span>Mulai Belajar Sekarang</span>
+              <span class="text-2xl">🚀</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APLIKASI UTAMA (SETELAH LOGIN) ==================== -->
+  <div id="mainApp" class="hidden flex-1 flex flex-col">
+
+    <!-- HEADER NAVIGASI UTAMA (RAMAH SENTUH PID) -->
+    <header class="no-print sticky top-0 z-40 bg-navyDark text-white border-b-4 border-navyDark shadow-md">
+      <div class="max-w-7xl mx-auto px-3 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Judul -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-goldBanner text-navyDark font-display font-extrabold text-xl flex items-center justify-center border-2 border-white shrink-0">
+            IPA
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-goldBanner">
+              IPA Kelas 8 • Semester 1
+            </div>
+            <h1 class="font-display text-lg md:text-xl font-bold leading-tight">
+              Sistem Ekskresi Manusia
+            </h1>
+          </div>
+        </div>
+
+        <!-- Info Siswa Aktif & Kontrol Suara/Logout -->
+        <div class="flex items-center gap-2 md:gap-3 flex-wrap">
+          <div id="userBadge" class="px-3.5 py-1.5 rounded-2xl bg-navyMid border border-amber-300/40 flex items-center gap-2 text-xs md:text-sm">
+            <span class="text-goldBanner font-bold">👤</span>
+            <span id="displayStudentInfo" class="font-bold text-white">Siswa</span>
+          </div>
+
+          <button onclick="toggleSound()" id="soundToggleBtn" title="Suara Efek"
+            class="px-3 py-2 rounded-xl bg-navyMid hover:bg-slate-700 border border-white/20 text-sm font-bold cursor-pointer">
+            🔊 Suara: ON
+          </button>
+
+          <button onclick="logoutStudent()"
+            class="px-3.5 py-2 rounded-xl bg-hatiRed hover:bg-red-700 text-white font-bold text-xs md:text-sm border border-white/20 cursor-pointer">
+            Ganti Siswa
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU TAB NAVIGASI BESAR UNTUK PID -->
+      <nav class="bg-navyMid/90 border-t border-white/10 px-2 md:px-6 py-2.5 overflow-x-auto">
+        <div class="max-w-7xl mx-auto flex items-center justify-start md:justify-center gap-2 md:gap-3 min-w-max">
+          <button onclick="switchTab('identitas')" id="tab-identitas"
+            class="nav-tab poster-btn px-4 md:px-5 py-2.5 rounded-2xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+            <span>🪪</span> <span>Identitas</span>
+          </button>
+          <button onclick="switchTab('materi')" id="tab-materi"
+            class="nav-tab poster-btn px-4 md:px-5 py-2.5 rounded-2xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+            <span>🧬</span> <span>Materi Interaktif</span>
+          </button>
+          <button onclick="switchTab('game')" id="tab-game"
+            class="nav-tab poster-btn px-4 md:px-5 py-2.5 rounded-2xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+            <span>🎮</span> <span>Game Edukasi (1 & 2 Layar)</span>
+          </button>
+          <button onclick="switchTab('latihan')" id="tab-latihan"
+            class="nav-tab poster-btn px-4 md:px-5 py-2.5 rounded-2xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+            <span>📝</span> <span>Soal Latihan</span>
+          </button>
+          <button onclick="switchTab('refleksi')" id="tab-refleksi"
+            class="nav-tab poster-btn px-4 md:px-5 py-2.5 rounded-2xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+            <span>🌟</span> <span>Refleksi</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 md:px-6 py-6">
+
+      <!-- ==================== TAB 1: IDENTITAS ==================== -->
+      <section id="section-identitas" class="tab-section hidden space-y-6">
+        <div class="bg-posterCard poster-border rounded-3xl p-6 md:p-8 shadow-poster">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-navyDark text-goldBanner font-bold text-xs uppercase tracking-wider mb-3">
+            Informasi Media Pembelajaran Interaktif
+          </div>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-navyDark mb-6">
+            Identitas & Petunjuk Penggunaan MPI
+          </h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Kartu Profil Guru Penyusun -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-navyDark to-navyMid text-white poster-border rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-4 mb-5">
+                  <div class="w-16 h-16 rounded-2xl bg-goldBanner text-navyDark font-display text-2xl font-extrabold flex items-center justify-center border-2 border-white shrink-0">
+                    EA
+                  </div>
+                  <div>
+                    <span class="text-xs uppercase tracking-wider text-goldBanner font-bold">Guru Pengampu & Pengembang</span>
+                    <h3 class="font-display text-2xl font-bold">Erwin Ariyanto, S.Pd</h3>
+                    <p class="text-sm text-amber-100">SMPN 1 Kelumpang Barat</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-sm border-t border-white/20 pt-4">
+                  <div class="flex justify-between gap-2">
+                    <span class="text-amber-200">Mata Pelajaran:</span>
+                    <span class="font-bold text-right">Ilmu Pengetahuan Alam (IPA)</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-amber-200">Jenjang / Kelas:</span>
+                    <span class="font-bold text-right">SMP / Kelas VIII Semester 1</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-amber-200">Materi Pokok:</span>
+                    <span class="font-bold text-right">Sistem Ekskresi Manusia</span>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <span class="text-amber-200">Perangkat Optimal:</span>
+                    <span class="font-bold text-right">Papan Interaktif Digital (PID) & Laptop</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 p-3.5 rounded-2xl bg-white/10 border border-white/20 text-xs leading-relaxed text-amber-50">
+                "Media ini dirancang selaras dengan infografik poster pembelajaran IPA agar siswa mudah memahami mekanisme pengeluaran zat sisa metabolisme tubuh secara interaktif."
+              </div>
+            </div>
+
+            <!-- Kartu Tujuan Pembelajaran & Panduan PID -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="bg-ginjalLight poster-border rounded-3xl p-5">
+                <h3 class="font-display text-xl font-bold text-ginjalBlue mb-3 flex items-center gap-2">
+                  <span>🎯</span> Tujuan Pembelajaran
+                </h3>
+                <ul class="space-y-2.5 text-sm md:text-base font-medium text-slate-800">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-ginjalBlue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <span>Menjelaskan pengertian sistem ekskresi dan pentingnya pembuangan zat sisa metabolisme bagi <strong>homeostasis</strong> tubuh.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-ginjalBlue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <span>Mengidentifikasi struktur anatomi dan fungsi <strong>4 organ ekskresi utama</strong>: Ginjal, Paru-paru, Hati, dan Kulit.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-ginjalBlue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <span>Menganalisis proses pembentukan urine (<strong>Filtrasi, Reabsorpsi, Augmentasi</strong>) serta zat sisa yang dikeluarkan tiap organ.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-6 h-6 rounded-full bg-ginjalBlue text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <span>Menerapkan pola hidup sehat untuk menjaga kesehatan organ-organ ekskresi dalam kehidupan sehari-hari.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-kulitLight poster-border rounded-3xl p-5">
+                <h3 class="font-display text-xl font-bold text-kulitOrange mb-3 flex items-center gap-2">
+                  <span>🖥️</span> Panduan Fitur Interaktif di Layar PID
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                  <div class="bg-white p-3.5 rounded-2xl border-2 border-navyDark/20">
+                    <div class="font-extrabold text-navyDark">🧬 Tab Materi Interaktif</div>
+                    <p class="text-slate-600 text-xs mt-1">Sentuh kartu atau titik anatomi pada 4 organ untuk mengeksplorasi detail bagian dan proses zat sisa.</p>
+                  </div>
+                  <div class="bg-white p-3.5 rounded-2xl border-2 border-navyDark/20">
+                    <div class="font-extrabold text-navyDark">🎮 Tab Game Edukasi</div>
+                    <p class="text-slate-600 text-xs mt-1">Tersedia 4 permainan (Adu Cepat, Tebak Gambar, Susun Puzzle, Tarik Tambang) dengan mode <strong>1 Layar</strong> & <strong>2 Layar Split-Screen</strong>!</p>
+                  </div>
+                  <div class="bg-white p-3.5 rounded-2xl border-2 border-navyDark/20">
+                    <div class="font-extrabold text-navyDark">📝 Tab Soal Latihan</div>
+                    <p class="text-slate-600 text-xs mt-1">Kerjakan 10 Pilihan Ganda & 5 Isian Singkat dengan koreksi otomatis dan pembahasan lengkap.</p>
+                  </div>
+                  <div class="bg-white p-3.5 rounded-2xl border-2 border-navyDark/20">
+                    <div class="font-extrabold text-navyDark">🌟 Tab Refleksi</div>
+                    <p class="text-slate-600 text-xs mt-1">Isi ceklis pemahaman dan jurnal kebiasaan sehat yang dapat dicetak sebagai kartu hasil belajar.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button onclick="switchTab('materi')" class="poster-btn px-6 py-3.5 rounded-2xl bg-goldBanner text-navyDark font-display font-bold text-lg flex items-center gap-2 cursor-pointer">
+                  <span>Lanjut ke Materi Interaktif</span>
+                  <span>➡️</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MATERI INTERAKTIF (SESUAI INFOGRAFIK) ==================== -->
+      <section id="section-materi" class="tab-section space-y-6">
+        <!-- Header Poster Pengantar -->
+        <div class="bg-posterCard poster-border rounded-3xl p-5 md:p-7 shadow-poster">
+          <div class="bg-goldBanner poster-border rounded-2xl p-4 md:p-5 text-center mb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-navyDark text-white text-xs font-extrabold uppercase tracking-wider mb-1">
+              Infografik Interaktif • IPA Kelas VIII
+            </span>
+            <h2 class="font-display text-2xl md:text-4xl font-bold text-navyDark">
+              SISTEM EKSKRESI MANUSIA: BAGAIMANA TUBUH MEMBUANG ZAT SISA & RACUN!
+            </h2>
+          </div>
+
+          <!-- Kotak Konsep Utama & Pertanyaan Pemantik -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="bg-amber-50 border-2 border-navyDark rounded-2xl p-4 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-navyDark text-goldBanner flex items-center justify-center text-3xl shrink-0">
+                ⚖️
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-kulitOrange">Definisi Utama</div>
+                <p class="font-bold text-navyDark text-sm md:text-base">
+                  Proses Pembuangan Zat Sisa Metabolisme yang Tidak Diperlukan Tubuh untuk Menjaga Keseimbangan (<span class="underline decoration-goldBanner decoration-4">Homeostasis</span>).
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white border-2 border-navyDark rounded-2xl p-4 flex items-center gap-4 relative">
+              <div class="w-14 h-14 rounded-2xl bg-hatiLight border-2 border-hatiRed flex items-center justify-center text-3xl shrink-0">
+                🔍
+              </div>
+              <div>
+                <div class="text-xs font-extrabold uppercase text-hatiRed">Mengapa Harus Dibuang?</div>
+                <p class="font-bold text-slate-800 text-sm md:text-base">
+                  "Jika menumpuk di dalam tubuh, zat sisa metabolisme dapat berubah menjadi <strong>racun</strong> yang merusak sel dan organ!"
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector 4 Organ Ekskresi (Tombol Besar PID) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+          <button onclick="selectOrgan('ginjal')" id="organBtn-ginjal"
+            class="organ-selector poster-btn p-4 rounded-3xl bg-ginjalBlue text-white text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-3xl md:text-4xl bg-white/20 p-2.5 rounded-2xl">🫘</span>
+            <div>
+              <div class="text-xs font-bold uppercase opacity-90">Organ 1</div>
+              <div class="font-display text-lg md:text-xl font-bold">GINJAL</div>
+              <div class="text-xs opacity-90">Sari & Saring Darah</div>
+            </div>
+          </button>
+
+          <button onclick="selectOrgan('paru')" id="organBtn-paru"
+            class="organ-selector poster-btn p-4 rounded-3xl bg-white text-navyDark text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-3xl md:text-4xl bg-paruLight p-2.5 rounded-2xl">🫁</span>
+            <div>
+              <div class="text-xs font-bold uppercase text-paruTeal">Organ 2</div>
+              <div class="font-display text-lg md:text-xl font-bold text-paruTeal">PARU-PARU</div>
+              <div class="text-xs text-slate-600">Gas & Uap Air</div>
+            </div>
+          </button>
+
+          <button onclick="selectOrgan('hati')" id="organBtn-hati"
+            class="organ-selector poster-btn p-4 rounded-3xl bg-white text-navyDark text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-3xl md:text-4xl bg-hatiLight p-2.5 rounded-2xl">🤎</span>
+            <div>
+              <div class="text-xs font-bold uppercase text-hatiRed">Organ 3</div>
+              <div class="font-display text-lg md:text-xl font-bold text-hatiRed">HATI</div>
+              <div class="text-xs text-slate-600">Detoksifikasi & Empedu</div>
+            </div>
+          </button>
+
+          <button onclick="selectOrgan('kulit')" id="organBtn-kulit"
+            class="organ-selector poster-btn p-4 rounded-3xl bg-white text-navyDark text-left flex items-center gap-3 cursor-pointer">
+            <span class="text-3xl md:text-4xl bg-kulitLight p-2.5 rounded-2xl">💧</span>
+            <div>
+              <div class="text-xs font-bold uppercase text-kulitOrange">Organ 4</div>
+              <div class="font-display text-lg md:text-xl font-bold text-kulitOrange">KULIT</div>
+              <div class="text-xs text-slate-600">Keringat & Suhu</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Panel Detail Organ Interaktif -->
+        <div id="organDetailContainer" class="bg-posterCard poster-border rounded-3xl overflow-hidden shadow-poster">
+          <!-- Konten dirender dinamis oleh JS -->
+        </div>
+
+        <!-- Ringkasan Peta Bawah Infografik -->
+        <div class="bg-posterCard poster-border rounded-3xl p-5 shadow-posterSm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-7">
+              <div class="text-xs font-extrabold uppercase text-navyDark mb-2">Ringkasan 4 Organ Utama Ekskresi:</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div class="p-2.5 rounded-2xl bg-ginjalBlue text-white">
+                  <div class="font-bold text-sm">Ginjal</div>
+                  <div class="text-xs text-amber-200">Urine</div>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-paruTeal text-white">
+                  <div class="font-bold text-sm">Paru-Paru</div>
+                  <div class="text-xs text-amber-200">CO₂ + H₂O</div>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-hatiRed text-white">
+                  <div class="font-bold text-sm">Hati</div>
+                  <div class="text-xs text-amber-200">Cairan Empedu/Urea</div>
+                </div>
+                <div class="p-2.5 rounded-2xl bg-kulitOrange text-white">
+                  <div class="font-bold text-sm">Kulit</div>
+                  <div class="text-xs text-amber-200">Keringat</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-amber-100 border-2 border-navyDark rounded-2xl p-4 text-center">
+              <div class="font-display font-bold text-navyDark text-lg">
+                Menjaga Keseimbangan (Homeostasis)
+              </div>
+              <p class="text-xs md:text-sm font-semibold text-slate-700 mt-1">
+                💧 Minum Air Putih Cukup • 🥗 Makan Bergizi • 🏃 Olahraga Teratur • 🚭 Hindari Racun
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: GAME EDUKASI (1 LAYAR & 2 LAYAR SPLIT-SCREEN PID) ==================== -->
+      <section id="section-game" class="tab-section hidden space-y-5">
+        <!-- Control Bar Mode Layar PID & Pilihan Mini Game -->
+        <div class="bg-posterCard poster-border rounded-3xl p-4 md:p-6 shadow-poster">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b-2 border-navyDark/15">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-goldBanner text-navyDark text-xs font-extrabold uppercase">
+                Arena Bermain Sambil Belajar
+              </span>
+              <h2 class="font-display text-2xl md:text-3xl font-bold text-navyDark mt-1">
+                Game Edukasi Sistem Ekskresi
+              </h2>
+            </div>
+
+            <!-- SWITCH MODE 1 LAYAR VS 2 LAYAR PID -->
+            <div class="bg-posterBg p-2 rounded-2xl border-2 border-navyDark flex items-center gap-2">
+              <button onclick="setGameScreenMode(1)" id="modeBtn-1"
+                class="poster-btn px-4 py-2.5 rounded-xl bg-navyDark text-goldBanner font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+                <span>👤</span>
+                <span>1 Layar (Solo)</span>
+              </button>
+              <button onclick="setGameScreenMode(2)" id="modeBtn-2"
+                class="poster-btn px-4 py-2.5 rounded-xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer">
+                <span>👥</span>
+                <span>2 Layar PID (Split-Screen)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Pilihan Jenis Game -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+            <button onclick="selectMiniGame('aducepat')" id="gameTab-aducepat"
+              class="game-tab-btn poster-btn p-3.5 rounded-2xl bg-goldBanner text-navyDark font-bold text-left flex items-center gap-3 cursor-pointer">
+              <span class="text-2xl md:text-3xl">⚡</span>
+              <div>
+                <div class="font-display text-base md:text-lg leading-tight">1. Adu Cepat</div>
+                <div class="text-[11px] opacity-80">Kuis kilat skor tertinggi</div>
+              </div>
+            </button>
+
+            <button onclick="selectMiniGame('pilihgambar')" id="gameTab-pilihgambar"
+              class="game-tab-btn poster-btn p-3.5 rounded-2xl bg-white text-navyDark font-bold text-left flex items-center gap-3 cursor-pointer">
+              <span class="text-2xl md:text-3xl">🖼️</span>
+              <div>
+                <div class="font-display text-base md:text-lg leading-tight">2. Pilihan Gambar</div>
+                <div class="text-[11px] opacity-80">Tebak anatomi organ</div>
+              </div>
+            </button>
+
+            <button onclick="selectMiniGame('puzzle')" id="gameTab-puzzle"
+              class="game-tab-btn poster-btn p-3.5 rounded-2xl bg-white text-navyDark font-bold text-left flex items-center gap-3 cursor-pointer">
+              <span class="text-2xl md:text-3xl">🧩</span>
+              <div>
+                <div class="font-display text-base md:text-lg leading-tight">3. Susun Puzzle</div>
+                <div class="text-[11px] opacity-80">Urutkan proses ekskresi</div>
+              </div>
+            </button>
+
+            <button onclick="selectMiniGame('tariktambang')" id="gameTab-tariktambang"
+              class="game-tab-btn poster-btn p-3.5 rounded-2xl bg-white text-navyDark font-bold text-left flex items-center gap-3 cursor-pointer">
+              <span class="text-2xl md:text-3xl">🪢</span>
+              <div>
+                <div class="font-display text-base md:text-lg leading-tight">4. Tarik Tambang</div>
+                <div class="text-[11px] opacity-80">Jawab soal tarik tali</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ARENA GAME AKTIF -->
+        <div id="gameArena" class="bg-posterCard poster-border rounded-3xl p-4 md:p-6 shadow-poster min-h-[460px]">
+          <!-- Konten Game dirender dinamis oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SOAL LATIHAN (10 PG + 5 ISIAN) ==================== -->
+      <section id="section-latihan" class="tab-section hidden space-y-6">
+        <div class="bg-posterCard poster-border rounded-3xl p-5 md:p-8 shadow-poster">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-navyDark/15">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-ginjalBlue text-white text-xs font-bold uppercase">
+                Evaluasi Pemahaman Siswa
+              </span>
+              <h2 class="font-display text-2xl md:text-3xl font-bold text-navyDark mt-1">
+                Soal Latihan Sistem Ekskresi Manusia
+              </h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Terdiri dari <strong>10 Soal Pilihan Ganda</strong> dan <strong>5 Soal Isian Singkat</strong>.
+              </p>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-navyDark rounded-2xl px-4 py-3 text-sm">
+              <div class="text-xs text-slate-500 font-bold">Peserta Ujian:</div>
+              <div id="quizStudentLabel" class="font-extrabold text-navyDark">-</div>
+            </div>
+          </div>
+
+          <!-- Hasil Nilai (Muncul setelah submit) -->
+          <div id="quizResultBox" class="hidden mt-6 p-6 rounded-3xl bg-gradient-to-r from-navyDark to-navyMid text-white poster-border">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="text-center md:text-left">
+                <span class="px-3 py-1 rounded-full bg-goldBanner text-navyDark text-xs font-extrabold uppercase">
+                  Hasil Evaluasi Belajar
+                </span>
+                <h3 class="font-display text-2xl md:text-3xl font-bold mt-2" id="resultPredicate">Luar Biasa!</h3>
+                <p class="text-sm text-amber-100 mt-1" id="resultDetailText">Detail jawaban benar...</p>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-28 h-28 rounded-3xl bg-goldBanner text-navyDark border-4 border-white flex flex-col items-center justify-center">
+                  <span class="text-xs font-extrabold uppercase">Nilai Akhir</span>
+                  <span id="finalScoreNumber" class="font-display text-4xl font-extrabold">100</span>
+                </div>
+                <button onclick="resetQuiz()" class="poster-btn px-4 py-3 rounded-2xl bg-white text-navyDark font-bold text-sm cursor-pointer">
+                  🔄 Ulangi Latihan
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian A: 10 Pilihan Ganda -->
+          <div class="mt-6">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-8 h-8 rounded-xl bg-navyDark text-goldBanner font-bold flex items-center justify-center">A</span>
+              <h3 class="font-display text-xl font-bold text-navyDark">Pilihan Ganda (10 Soal)</h3>
+            </div>
+            <div id="mcqContainer" class="space-y-4">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- Bagian B: 5 Isian Singkat -->
+          <div class="mt-8 pt-6 border-t-2 border-navyDark/15">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="w-8 h-8 rounded-xl bg-hatiRed text-white font-bold flex items-center justify-center">B</span>
+              <h3 class="font-display text-xl font-bold text-navyDark">Isian Singkat (5 Soal)</h3>
+            </div>
+            <div id="essayContainer" class="space-y-4">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- Tombol Submit -->
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-xs text-slate-500 font-medium">
+              *Pastikan seluruh soal Pilihan Ganda dan Isian telah dijawab sebelum menekan tombol koreksi.
+            </p>
+            <button onclick="submitQuiz()" id="submitQuizBtn"
+              class="poster-btn px-8 py-4 rounded-2xl bg-paruTeal hover:bg-teal-700 text-white font-display text-xl font-bold flex items-center gap-3 cursor-pointer">
+              <span>✅ Kumpulkan & Lihat Nilai</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: REFLEKSI PEMBELAJARAN ==================== -->
+      <section id="section-refleksi" class="tab-section hidden space-y-6">
+        <div class="print-area bg-posterCard poster-border rounded-3xl p-6 md:p-8 shadow-poster">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-navyDark/15">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-kulitOrange text-white text-xs font-bold uppercase">
+                Refleksi Diri & Penerapan Nyata
+              </span>
+              <h2 class="font-display text-2xl md:text-3xl font-bold text-navyDark mt-1">
+                Refleksi Pembelajaran Sistem Ekskresi
+              </h2>
+            </div>
+            <button onclick="window.print()" class="no-print poster-btn px-4 py-2.5 rounded-2xl bg-navyDark text-goldBanner font-bold text-sm flex items-center gap-2 cursor-pointer">
+              <span>🖨️ Cetak Kartu Refleksi</span>
+            </button>
+          </div>
+
+          <!-- Ringkasan Profil & Pencapaian Siswa -->
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 bg-amber-50 border-2 border-navyDark rounded-2xl p-4">
+            <div>
+              <div class="text-xs font-bold text-slate-500 uppercase">Nama Siswa</div>
+              <div id="refStudentName" class="font-extrabold text-navyDark text-lg">-</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-500 uppercase">Kelas / No. Absen</div>
+              <div id="refStudentClassAbsen" class="font-extrabold text-navyDark text-lg">-</div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-slate-500 uppercase">Skor Soal Latihan</div>
+              <div id="refStudentScore" class="font-extrabold text-paruTeal text-lg">Belum Dikerjakan</div>
+            </div>
+          </div>
+
+          <!-- 1. Ceklis Pemahaman & Gaya Hidup Sehat -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white border-2 border-navyDark rounded-2xl p-5">
+              <h3 class="font-display text-lg font-bold text-navyDark mb-3 flex items-center gap-2">
+                <span>🧠</span> Ceklis Pemahaman Konsep
+              </h3>
+              <div class="space-y-3 text-sm">
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-ginjalLight/60 cursor-pointer">
+                  <input type="checkbox" class="ref-check w-5 h-5 mt-0.5 accent-navyDark" />
+                  <span>Saya memahami fungsi <strong>Ginjal</strong> dan 3 tahap pembentukan urine (Filtrasi, Reabsorpsi, Augmentasi).</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-paruLight/60 cursor-pointer">
+                  <input type="checkbox" class="ref-check w-5 h-5 mt-0.5 accent-navyDark" />
+                  <span>Saya mampu menjelaskan proses difusi gas <strong>CO₂ dan uap air (H₂O)</strong> di alveolus paru-paru.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-hatiLight/60 cursor-pointer">
+                  <input type="checkbox" class="ref-check w-5 h-5 mt-0.5 accent-navyDark" />
+                  <span>Saya mengetahui peran <strong>Hati</strong> dalam merombak sel darah merah tua, menghasilkan empedu, dan detoksifikasi amonia menjadi urea.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-kulitLight/60 cursor-pointer">
+                  <input type="checkbox" class="ref-check w-5 h-5 mt-0.5 accent-navyDark" />
+                  <span>Saya memahami cara <strong>Kulit</strong> mengeluarkan keringat melalui pori-pori untuk mendinginkan suhu tubuh.</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2. Jurnal Refleksi Tertulis Siswa -->
+            <div class="bg-white border-2 border-navyDark rounded-2xl p-5 space-y-4">
+              <h3 class="font-display text-lg font-bold text-navyDark flex items-center gap-2">
+                <span>✍️</span> Jurnal Refleksi & Komitmen Sehat
+              </h3>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase text-navyDark mb-1">
+                  1. Bagian materi atau organ ekskresi mana yang paling menarik menurutmu? Mengapa?
+                </label>
+                <textarea id="refQ1" rows="2" placeholder="Tuliskan pendapatmu di sini..."
+                  class="w-full p-3 rounded-xl border-2 border-navyDark/40 focus:border-navyDark focus:outline-none text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase text-navyDark mb-1">
+                  2. Apa dampak yang terjadi jika salah satu organ ekskresi terganggu?
+                </label>
+                <textarea id="refQ2" rows="2" placeholder="Tuliskan analisismu..."
+                  class="w-full p-3 rounded-xl border-2 border-navyDark/40 focus:border-navyDark focus:outline-none text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase text-navyDark mb-1">
+                  3. Komitmen kebiasaan sehat apa yang akan kamu lakukan mulai hari ini untuk menjaga homeostasis tubuh?
+                </label>
+                <textarea id="refQ3" rows="2" placeholder="Contoh: Minum air putih minimal 8 gelas sehari dan tidak menahan buang air kecil..."
+                  class="w-full p-3 rounded-xl border-2 border-navyDark/40 focus:border-navyDark focus:outline-none text-sm"></textarea>
+              </div>
+
+              <button onclick="saveReflection()" class="no-print poster-btn w-full py-3 rounded-2xl bg-goldBanner text-navyDark font-display font-bold text-base cursor-pointer">
+                💾 Simpan Refleksi Saya
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Refleksi Tersimpan -->
+          <div id="savedReflectionBanner" class="hidden mt-5 p-4 rounded-2xl bg-paruLight border-2 border-paruTeal text-paruTeal font-bold text-sm text-center">
+            ✅ Refleksi belajarmu telah tersimpan! Terima kasih telah mengikuti pembelajaran IPA dengan penuh semangat.
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER KREDIT RESMI -->
+    <footer class="bg-navyDark text-white py-4 px-4 mt-8 border-t-4 border-goldBanner text-center">
+      <div class="max-w-7xl mx-auto">
+        <p class="font-display font-bold text-base md:text-lg text-goldBanner">
+          Karya: Erwin Ariyanto, S.Pd — SMPN 1 Kelumpang Barat
+        </p>
+        <p class="text-xs text-slate-300 mt-0.5">
+          Media Pembelajaran Interaktif IPA Kelas VIII Semester 1 • Materi: Sistem Ekskresi Manusia
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIKA LENGKAP ==================== -->
+  <script>
+    /* ========================================================================
+       1. STATE GLOBAL & AUDIO SYNTHESIZER (WEB AUDIO API)
+       ======================================================================== */
+    const state = {
+      student: {
+        name: '',
+        kelas: '',
+        absen: ''
+      },
+      soundEnabled: true,
+      currentTab: 'materi',
+      currentOrgan: 'ginjal',
+      gameScreenMode: 1, // 1 = 1 Layar Solo, 2 = 2 Layar PID Split-Screen
+      currentMiniGame: 'aducepat',
+      quizScore: null
+    };
+
+    let audioCtx = null;
+    function playTone(type = 'click') {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'win') {
+          osc.type = 'triangle';
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+          });
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio sebelum interaksi
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = state.soundEnabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+      if (state.soundEnabled) playTone('click');
+    }
+
+    /* ========================================================================
+       2. MODAL KUSTOM (MENGGANTIKAN ALERT)
+       ======================================================================== */
+    function showModal(title, message, icon = '🔔') {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalIcon').textContent = icon;
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      playTone('click');
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ========================================================================
+       3. INISIALISASI HALAMAN LOGIN (ABSEN 1-27 & KELAS 7A, 7B, 7C)
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      const absenSelect = document.getElementById('studentAbsen');
+      for (let i = 1; i <= 27; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = `Nomor Absen ${i}`;
+        absenSelect.appendChild(opt);
+      }
+    });
+
+    function selectClass(kelas) {
+      playTone('click');
+      document.getElementById('studentClass').value = kelas;
+      document.querySelectorAll('.class-btn').forEach(btn => {
+        if (btn.dataset.class === kelas) {
+          btn.classList.remove('bg-white', 'text-navyDark');
+          btn.classList.add('bg-goldBanner', 'text-navyDark', 'ring-4', 'ring-navyDark/30');
+        } else {
+          btn.classList.add('bg-white', 'text-navyDark');
+          btn.classList.remove('bg-goldBanner', 'ring-4', 'ring-navyDark/30');
+        }
+      });
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const kelas = document.getElementById('studentClass').value;
+      const absen = document.getElementById('studentAbsen').value;
+
+      if (!name) {
+        showModal('Nama Belum Diisi', 'Silakan ketik nama lengkapmu terlebih dahulu.', '✏️');
+        return;
+      }
+      if (!kelas) {
+        showModal('Kelas Belum Dipilih', 'Silakan sentuh salah satu tombol kelas (7A, 7B, atau 7C).', '🏫');
+        return;
+      }
+      if (!absen) {
+        showModal('Nomor Absen Belum Dipilih', 'Silakan pilih nomor absen dari 1 sampai 27.', '🔢');
+        return;
+      }
+
+      playTone('win');
+      state.student = { name, kelas, absen };
+
+      // Update label identitas siswa di header, latihan, dan refleksi
+      const badgeText = `${name} • Kelas ${kelas} (Absen ${absen})`;
+      document.getElementById('displayStudentInfo').textContent = badgeText;
+      document.getElementById('quizStudentLabel').textContent = badgeText;
+      document.getElementById('refStudentName').textContent = name;
+      document.getElementById('refStudentClassAbsen').textContent = `Kelas ${kelas} / No. Absen ${absen}`;
+
+      // Tampilkan App Utama
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+
+      // Render awal konten
+      selectOrgan('ginjal');
+      renderQuizQuestions();
+      switchTab('materi');
+    }
+
+    function logoutStudent() {
+      playTone('click');
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    /* ========================================================================
+       4. NAVIGASI TAB UTAMA
+       ======================================================================== */
+    function switchTab(tabName) {
+      playTone('click');
+      state.currentTab = tabName;
+
+      // Sembunyikan semua section
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`section-${tabName}`).classList.remove('hidden');
+
+      // Update gaya tombol tab aktif
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('tab-active');
+      });
+      document.getElementById(`tab-${tabName}`).classList.add('tab-active');
+
+      // Jika masuk ke tab game, inisialisasi arena game
+      if (tabName === 'game') {
+        renderGameArena();
+      }
+    }
+
+    /* ========================================================================
+       5. MATERI INTERAKTIF (SESUAI POSTER INFOGRAFIK)
+       ======================================================================== */
+    const organData = {
+      ginjal: {
+        title: '1. GINJAL (Sari & Saring Darah)',
+        colorHeader: 'bg-ginjalBlue text-white',
+        colorLight: 'bg-ginjalLight border-ginjalBlue',
+        accentText: 'text-ginjalBlue',
+        outputTitle: 'ZAT DIKELUARKAN: URINE',
+        outputDetail: 'Air, Urea, Garam Mineral, Amonia, dan Zat Sisa Obat.',
+        parts: [
+          { name: 'Ginjal (Sepasang)', desc: 'Terletak di rongga perut bagian belakang sebelah kanan dan kiri ruas tulang pinggang.' },
+          { name: 'Korteks (Kulit Ginjal)', desc: 'Bagian luar ginjal yang mengandung jutaan unit penyaring darah bernama Nefron.' },
+          { name: 'Medula (Sumsum Ginjal)', desc: 'Bagian tengah ginjal tempat berkumpulnya tubulus pengumpul urine.' },
+          { name: 'Pelvis (Rongga Ginjal)', desc: 'Tempat penampungan urine sementara sebelum dialirkan menuju ureter.' },
+          { name: 'Ureter', desc: 'Saluran berotot yang mengalirkan urine dari masing-masing ginjal menuju kandung kemih.' },
+          { name: 'Kandung Kemih (Vesika Urinaria)', desc: 'Kantung penampung urine sebelum dikeluarkan dari tubuh melalui uretra.' }
+        ],
+        steps: [
+          {
+            step: '1. FILTRASI (Glomerulus)',
+            desc: 'Penyaringan darah dari zat-zat berukuran besar (sel darah & protein). Menghasilkan Urine Primer.'
+          },
+          {
+            step: '2. REABSORPSI (Tubulus Proksimal)',
+            desc: 'Penyerapan kembali zat yang masih berguna bagi tubuh (glukosa, asam amino, air). Menghasilkan Urine Sekunder.'
+          },
+          {
+            step: '3. AUGMENTASI (Tubulus Distal)',
+            desc: 'Penambahan zat sisa yang tidak diperlukan tubuh (ion H⁺, K⁺, kreatinin, urea). Menghasilkan Urine Sesungguhnya!'
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 360 280" class="w-full h-auto max-h-72 mx-auto">
+            <rect width="360" height="280" rx="20" fill="#E3F2FA"/>
+            <!-- Pembuluh Darah Utama -->
+            <rect x="166" y="20" width="12" height="170" rx="4" fill="#D94E4E"/>
+            <rect x="182" y="20" width="12" height="170" rx="4" fill="#3B82F6"/>
+            <!-- Ginjal Kiri (Anatomi Utuh) -->
+            <path d="M125 55 C85 55, 70 95, 75 135 C80 175, 115 185, 135 160 C145 145, 135 125, 135 110 C135 95, 148 55, 125 55 Z" fill="#C85A48" stroke="#1E354D" stroke-width="3"/>
+            <!-- Ginjal Kanan (Potongan Melintang) -->
+            <path d="M235 55 C275 55, 290 95, 285 135 C280 175, 245 185, 225 160 C215 145, 225 125, 225 110 C225 95, 212 55, 235 55 Z" fill="#E07A5F" stroke="#1E354D" stroke-width="3"/>
+            <path d="M235 72 C260 72, 270 100, 266 130 C262 155, 242 162, 232 145 Z" fill="#F4A261" stroke="#1E354D" stroke-width="2"/>
+            <!-- Ureter -->
+            <path d="M135 145 Q145 190 168 215" fill="none" stroke="#E9C46A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M225 145 Q215 190 192 215" fill="none" stroke="#E9C46A" stroke-width="6" stroke-linecap="round"/>
+            <!-- Kandung Kemih -->
+            <ellipse cx="180" cy="232" rx="32" ry="24" fill="#F5C469" stroke="#1E354D" stroke-width="3"/>
+            <!-- Zoom Nefron -->
+            <circle cx="295" cy="65" r="42" fill="#FFFDF7" stroke="#1E354D" stroke-width="3"/>
+            <path d="M275 65 C275 48, 295 48, 295 65 C295 82, 315 82, 315 60" fill="none" stroke="#D94E4E" stroke-width="4"/>
+            <path d="M285 75 Q300 95 315 78" fill="none" stroke="#E9C46A" stroke-width="4"/>
+            <text x="295" y="120" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E354D">Nefron</text>
+            <!-- Label -->
+            <text x="58" y="75" font-size="11" font-weight="bold" fill="#1E354D">Korteks</text>
+            <text x="55" y="115" font-size="11" font-weight="bold" fill="#1E354D">Medula</text>
+            <text x="115" y="195" font-size="11" font-weight="bold" fill="#1E354D">Ureter</text>
+            <text x="180" y="270" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E354D">Kandung Kemih (Vesika Urinaria)</text>
+          </svg>
+        `
+      },
+      paru: {
+        title: '2. PARU-PARU (Ekskresi Gas & Uap Air)',
+        colorHeader: 'bg-paruTeal text-white',
+        colorLight: 'bg-paruLight border-paruTeal',
+        accentText: 'text-paruTeal',
+        outputTitle: 'ZAT DIKELUARKAN: KARBONDIOKSIDA (CO₂) + UAP AIR (H₂O)',
+        outputDetail: 'Zat sisa respirasi sel yang berdifusi di alveolus lalu dikeluarkan saat mengembuskan napas.',
+        parts: [
+          { name: 'Trakea (Batang Tenggorokan)', desc: 'Saluran udara utama yang menghubungkan laring menuju bronkus kanan dan kiri.' },
+          { name: 'Bronkus', desc: 'Cabang batang tenggorokan yang masuk menuju paru-paru kanan dan paru-paru kiri.' },
+          { name: 'Bronkiolus', desc: 'Percabangan halus dari bronkus di dalam jaringan paru-paru.' },
+          { name: 'Alveolus', desc: 'Gelembung-gelembung udara berdinding tipis yang dikelilingi kapiler darah sebagai tempat pertukaran (difusi) gas O₂ dan CO₂.' }
+        ],
+        steps: [
+          {
+            step: '1. Respirasi Seluler di Jaringan Tubuh',
+            desc: 'Pembakaran sari makanan (glukosa) oleh oksigen menghasilkan energi serta zat sisa berupa CO₂ dan H₂O.'
+          },
+          {
+            step: '2. Pengangkutan oleh Darah ke Paru-Paru',
+            desc: 'Darah membawa CO₂ dan uap air dari seluruh jaringan tubuh menuju pembuluh kapiler di sekitar alveolus.'
+          },
+          {
+            step: '3. Difusi Gas di Alveolus & Ekspirasi',
+            desc: 'CO₂ dan H₂O berdifusi masuk ke rongga alveolus, lalu dikeluarkan keluar tubuh saat kita mengembuskan napas.'
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 360 280" class="w-full h-auto max-h-72 mx-auto">
+            <rect width="360" height="280" rx="20" fill="#E2F4F1"/>
+            <!-- Trakea -->
+            <rect x="168" y="25" width="24" height="75" rx="6" fill="#CBD5E1" stroke="#1E354D" stroke-width="3"/>
+            <line x1="168" y1="40" x2="192" y2="40" stroke="#1E354D" stroke-width="2"/>
+            <line x1="168" y1="55" x2="192" y2="55" stroke="#1E354D" stroke-width="2"/>
+            <line x1="168" y1="70" x2="192" y2="70" stroke="#1E354D" stroke-width="2"/>
+            <!-- Paru Kanan & Kiri -->
+            <path d="M162 95 C115 95, 85 145, 90 210 C95 235, 145 235, 165 215 Z" fill="#F29E9E" stroke="#1E354D" stroke-width="3"/>
+            <path d="M198 95 C245 95, 275 145, 270 210 C265 235, 215 235, 195 215 Z" fill="#F29E9E" stroke="#1E354D" stroke-width="3"/>
+            <!-- Bronkus -->
+            <path d="M174 98 L140 135 M186 98 L220 135" stroke="#1E354D" stroke-width="5" stroke-linecap="round"/>
+            <!-- Zoom Alveolus -->
+            <circle cx="290" cy="75" r="46" fill="#FFFDF7" stroke="#1E354D" stroke-width="3"/>
+            <circle cx="282" cy="70" r="14" fill="#F8B4B4" stroke="#1E354D" stroke-width="2"/>
+            <circle cx="300" cy="68" r="13" fill="#F8B4B4" stroke="#1E354D" stroke-width="2"/>
+            <circle cx="290" cy="86" r="14" fill="#F8B4B4" stroke="#1E354D" stroke-width="2"/>
+            <text x="290" y="135" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E354D">Alveolus (Difusi CO₂)</text>
+            <!-- Label -->
+            <text x="125" y="55" font-size="12" font-weight="bold" fill="#1E354D">Trakea</text>
+            <text x="105" y="130" font-size="11" font-weight="bold" fill="#1E354D">Bronkus</text>
+            <text x="180" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#2E7D73">Ekskresi: CO₂ + Uap Air (H₂O)</text>
+          </svg>
+        `
+      },
+      hati: {
+        title: '3. HATI (Pabrik Detoksifikasi & Empedu)',
+        colorHeader: 'bg-hatiRed text-white',
+        colorLight: 'bg-hatiLight border-hatiRed',
+        accentText: 'text-hatiRed',
+        outputTitle: 'ZAT DIKELUARKAN: GETAH EMPEDU (Bilirubin, Biliverdin, Urea)',
+        outputDetail: 'Zat warna empedu memberi warna kuning pada urine & feses, sedangkan urea dibuang lewat ginjal.',
+        parts: [
+          { name: 'Lobus Kanan Hati', desc: 'Bagian terbesar hati yang berperan utama dalam metabolisme dan penyaringan darah.' },
+          { name: 'Lobus Kiri Hati', desc: 'Bagian kiri hati yang bekerja sama mengolah nutrisi dan menetralkan racun.' },
+          { name: 'Kantung Empedu', desc: 'Kantung kecil berwarna kehijauan di bawah hati yang menampung cairan empedu sebelum disalurkan ke usus dua belas jari.' },
+          { name: 'Sel Histiosit', desc: 'Sel khusus di dalam hati yang bertugas merombak sel darah merah (eritrosit) yang sudah tua atau rusak.' }
+        ],
+        steps: [
+          {
+            step: '1. Perombakan Sel Darah Merah (Eritrosit)',
+            desc: 'Eritrosit tua (±120 hari) dirombak di sel histiosit hati. Hemoglobin dipecah menjadi zat besi (Fe), globin, dan hemin.'
+          },
+          {
+            step: '2. Menghasilkan Cairan Empedu',
+            desc: 'Hemin diubah menjadi zat warna empedu (Bilirubin & Biliverdin) yang memberi warna khas pada urine dan feses.'
+          },
+          {
+            step: '3. Detoksifikasi Racun (Amonia → Urea)',
+            desc: 'Hati menetralkan racun serta mengubah amonia (NH₃) yang sangat beracun menjadi Urea yang aman untuk dibuang via ginjal.'
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 360 280" class="w-full h-auto max-h-72 mx-auto">
+            <rect width="360" height="280" rx="20" fill="#FBEAE7"/>
+            <!-- Hati (Lobus Kanan & Kiri) -->
+            <path d="M75 110 C75 65, 165 55, 265 75 C295 82, 290 115, 255 125 C210 138, 175 165, 125 185 C85 198, 70 155, 75 110 Z" fill="#B84A39" stroke="#1E354D" stroke-width="3"/>
+            <line x1="185" y1="68" x2="175" y2="145" stroke="#1E354D" stroke-width="2.5"/>
+            <!-- Kantung Empedu -->
+            <path d="M165 148 C155 168, 165 188, 180 182 C192 176, 185 155, 175 145 Z" fill="#4D9E56" stroke="#1E354D" stroke-width="2.5"/>
+            <!-- Ilustrasi Eritrosit -->
+            <circle cx="285" cy="175" r="14" fill="#DC2626" stroke="#1E354D" stroke-width="2"/>
+            <circle cx="312" cy="192" r="13" fill="#EF4444" stroke="#1E354D" stroke-width="2"/>
+            <!-- Label -->
+            <text x="125" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">Lobus Kanan</text>
+            <text x="225" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFF">Lobus Kiri</text>
+            <text x="130" y="210" font-size="11" font-weight="bold" fill="#1E354D">Kantung Empedu</text>
+            <text x="295" y="225" text-anchor="middle" font-size="11" font-weight="bold" fill="#B84A39">Perombakan Eritrosit</text>
+            <text x="180" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E354D">Detoksifikasi Amonia → Urea</text>
+          </svg>
+        `
+      },
+      kulit: {
+        title: '4. KULIT (Ekskresi Keringat & Pengatur Suhu)',
+        colorHeader: 'bg-kulitOrange text-white',
+        colorLight: 'bg-kulitLight border-kulitOrange',
+        accentText: 'text-kulitOrange',
+        outputTitle: 'ZAT DIKELUARKAN: KERINGAT',
+        outputDetail: '99% Air, Garam Mineral (NaCl), dan sedikit Urea.',
+        parts: [
+          { name: 'Epidermis (Kulit Ari)', desc: 'Lapisan kulit paling luar yang tersusun atas sel-sel epitel pelindung tubuh.' },
+          { name: 'Dermis (Kulit Jangat)', desc: 'Lapisan di bawah epidermis yang berisi kelenjar keringat, pembuluh darah, folikel rambut, dan ujung saraf.' },
+          { name: 'Kelenjar Keringat (Glandula Sudorifera)', desc: 'Kelenjar berbentuk saluran melingkar di lapisan dermis yang menyerap air dan garam dari kapiler darah.' },
+          { name: 'Pori-pori Kulit', desc: 'Lubang kecil di permukaan epidermis tempat keluarnya keringat ke permukaan kulit.' }
+        ],
+        steps: [
+          {
+            step: '1. Peningkatan Suhu Tubuh / Aktivitas',
+            desc: 'Saat cuaca panas atau berolahraga, suhu darah meningkat dan merangsang pusat pengatur suhu di otak (hipotalamus).'
+          },
+          {
+            step: '2. Pelebaran Pembuluh Darah & Penyerapan',
+            desc: 'Pembuluh darah kapiler di kulit melebar. Kelenjar keringat menyerap air, garam mineral, dan sedikit urea dari darah.'
+          },
+          {
+            step: '3. Pengeluaran Keringat Melalui Pori-Pori',
+            desc: 'Keringat dialirkan keluar lewat pori-pori dan menguap di permukaan kulit sehingga suhu tubuh kembali dingin dan stabil.'
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 360 280" class="w-full h-auto max-h-72 mx-auto">
+            <rect width="360" height="280" rx="20" fill="#FDF0E1"/>
+            <!-- Blok Penampang Kulit -->
+            <!-- Epidermis -->
+            <rect x="65" y="55" width="210" height="32" rx="4" fill="#F4C29F" stroke="#1E354D" stroke-width="2.5"/>
+            <!-- Dermis -->
+            <rect x="65" y="87" width="210" height="115" rx="4" fill="#E89B74" stroke="#1E354D" stroke-width="2.5"/>
+            <!-- Kelenjar Keringat -->
+            <path d="M165 55 L165 145 C150 155, 180 165, 160 175 C148 182, 178 188, 172 170" fill="none" stroke="#2A6F97" stroke-width="4" stroke-linecap="round"/>
+            <!-- Tetes Keringat di Pori -->
+            <circle cx="165" cy="42" r="6" fill="#38BDF8" stroke="#1E354D" stroke-width="1.5"/>
+            <circle cx="182" cy="35" r="4" fill="#38BDF8" stroke="#1E354D" stroke-width="1.5"/>
+            <!-- Pembuluh Darah -->
+            <path d="M75 185 Q140 175 265 188" fill="none" stroke="#DC2626" stroke-width="4"/>
+            <!-- Label -->
+            <text x="165" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="#2A6F97">Pori-pori & Keringat</text>
+            <text x="285" y="75" font-size="11" font-weight="bold" fill="#1E354D">Epidermis</text>
+            <text x="285" y="135" font-size="11" font-weight="bold" fill="#1E354D">Dermis</text>
+            <text x="180" y="232" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E354D">Kelenjar Keringat (Glandula Sudorifera)</text>
+            <text x="180" y="258" text-anchor="middle" font-size="12" font-weight="bold" fill="#D97724">Keringat: 99% Air, Garam, Urea</text>
+          </svg>
+        `
+      }
+    };
+
+    function selectOrgan(organKey) {
+      playTone('click');
+      state.currentOrgan = organKey;
+      const data = organData[organKey];
+
+      // Update style tombol organ
+      const colorMap = {
+        ginjal: 'bg-ginjalBlue text-white',
+        paru: 'bg-paruTeal text-white',
+        hati: 'bg-hatiRed text-white',
+        kulit: 'bg-kulitOrange text-white'
+      };
+
+      Object.keys(organData).forEach(key => {
+        const btn = document.getElementById(`organBtn-${key}`);
+        if (key === organKey) {
+          btn.className = `organ-selector poster-btn p-4 rounded-3xl ${colorMap[key]} text-left flex items-center gap-3 cursor-pointer ring-4 ring-navyDark/25`;
+        } else {
+          btn.className = `organ-selector poster-btn p-4 rounded-3xl bg-white text-navyDark text-left flex items-center gap-3 cursor-pointer`;
+        }
+      });
+
+      // Render konten detail
+      const container = document.getElementById('organDetailContainer');
+      container.innerHTML = `
+        <div class="${data.colorHeader} px-6 py-4 flex flex-wrap items-center justify-between gap-2 border-b-4 border-navyDark">
+          <h3 class="font-display text-2xl md:text-3xl font-bold">${data.title}</h3>
+          <span class="px-3.5 py-1 rounded-full bg-white text-navyDark font-extrabold text-xs uppercase">
+            Klik Bagian untuk Membaca
+          </span>
+        </div>
+
+        <div class="p-5 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kolom Kiri: Diagram Anatomi & Kotak Zat Dikeluarkan -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="border-2 border-navyDark rounded-3xl p-3 bg-white">
+              ${data.svg}
+            </div>
+
+            <div class="${data.colorLight} border-2 rounded-2xl p-4 text-center">
+              <div class="font-display font-bold text-base md:text-lg ${data.accentText}">
+                ${data.outputTitle}
+              </div>
+              <p class="text-xs md:text-sm font-semibold text-slate-700 mt-1">
+                ${data.outputDetail}
+              </p>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Bagian Anatomi & Tahapan Proses -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <h4 class="font-display text-lg font-bold text-navyDark mb-2.5 flex items-center gap-2">
+                <span>🔬</span> Struktur & Bagian Penting
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${data.parts.map(p => `
+                  <div class="p-3.5 rounded-2xl bg-white border-2 border-navyDark/20 hover:border-navyDark transition">
+                    <div class="font-extrabold text-sm ${data.accentText}">${p.name}</div>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${p.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-display text-lg font-bold text-navyDark mb-2.5 flex items-center gap-2">
+                <span>⚙️</span> Mekanisme & Tahapan Proses
+              </h4>
+              <div class="space-y-2.5">
+                ${data.steps.map(s => `
+                  <div class="p-3.5 rounded-2xl ${data.colorLight} border-2">
+                    <div class="font-extrabold text-sm text-navyDark">${s.step}</div>
+                    <p class="text-xs md:text-sm text-slate-700 mt-1">${s.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       6. BANK DATA GAME EDUKASI & LOGIKA 1 LAYAR VS 2 LAYAR PID
+       ======================================================================== */
+    const quickQuizBank = [
+      { q: 'Proses penyaringan darah di glomerulus menghasilkan...', options: ['Urine Primer', 'Urine Sekunder', 'Urine Sesungguhnya', 'Cairan Empedu'], ans: 0 },
+      { q: 'Zat sisa yang dikeluarkan oleh paru-paru saat mengembuskan napas adalah...', options: ['Urea dan Garam', 'CO₂ dan Uap Air (H₂O)', 'Bilirubin dan Biliverdin', 'Amonia dan Air'], ans: 1 },
+      { q: 'Organ yang merombak sel darah merah tua dan menetralkan racun adalah...', options: ['Ginjal', 'Kulit', 'Hati', 'Paru-paru'], ans: 2 },
+      { q: 'Tahap penyerapan kembali zat berguna seperti glukosa di tubulus proksimal disebut...', options: ['Filtrasi', 'Augmentasi', 'Reabsorpsi', 'Difusi'], ans: 2 },
+      { q: 'Zat warna empedu yang memberi warna kuning pada urine dan feses adalah...', options: ['Urea & Amonia', 'Bilirubin & Biliverdin', 'Glukosa & Protein', 'Oksigen & Karbon'], ans: 1 },
+      { q: 'Kelenjar keringat (Glandula Sudorifera) terletak pada lapisan kulit bagian...', options: ['Epidermis', 'Dermis', 'Korteks', 'Alveolus'], ans: 1 },
+      { q: 'Saluran yang menghubungkan ginjal menuju kandung kemih adalah...', options: ['Uretra', 'Trakea', 'Ureter', 'Bronkus'], ans: 2 },
+      { q: 'Kondisi keseimbangan cairan dan suhu di dalam tubuh manusia disebut...', options: ['Metabolisme', 'Homeostasis', 'Respirasi', 'Detoksifikasi'], ans: 1 },
+      { q: 'Tahap penambahan zat sisa di tubulus distal yang menghasilkan urine sesungguhnya adalah...', options: ['Filtrasi', 'Reabsorpsi', 'Augmentasi', 'Ekspirasi'], ans: 2 },
+      { q: 'Komposisi utama penyusun keringat manusia (99%) adalah...', options: ['Lemak', 'Air', 'Glukosa', 'Protein'], ans: 1 }
+    ];
+
+    const imageQuizBank = [
+      {
+        title: 'Unit Penyaring Darah di Korteks Ginjal',
+        hint: 'Memiliki glomerulus, tubulus proksimal, dan tubulus distal',
+        svg: `<svg viewBox="0 0 160 120" class="w-36 h-28 mx-auto"><rect width="160" height="120" rx="14" fill="#E3F2FA"/><circle cx="50" cy="45" r="20" fill="#F5C469" stroke="#1E354D" stroke-width="3"/><path d="M50 45 C42 35, 58 35, 50 52" stroke="#DC2626" stroke-width="3" fill="none"/><path d="M70 45 Q95 25 110 55 T135 85" stroke="#2A6F97" stroke-width="5" fill="none"/></svg>`,
+        options: ['Nefron', 'Alveolus', 'Kelenjar Keringat', 'Kantung Empedu'],
+        ans: 0
+      },
+      {
+        title: 'Gelembung Udara Tempat Difusi Gas CO₂',
+        hint: 'Terletak di ujung bronkiolus di dalam paru-paru',
+        svg: `<svg viewBox="0 0 160 120" class="w-36 h-28 mx-auto"><rect width="160" height="120" rx="14" fill="#E2F4F1"/><circle cx="65" cy="55" r="22" fill="#F8B4B4" stroke="#1E354D" stroke-width="3"/><circle cx="95" cy="52" r="20" fill="#F8B4B4" stroke="#1E354D" stroke-width="3"/><circle cx="80" cy="78" r="22" fill="#F8B4B4" stroke="#1E354D" stroke-width="3"/></svg>`,
+        options: ['Glomerulus', 'Alveolus', 'Korteks', 'Epidermis'],
+        ans: 1
+      },
+      {
+        title: 'Organ Pabrik Detoksifikasi & Penghasil Empedu',
+        hint: 'Memiliki lobus kanan dan lobus kiri serta kantung hijau di bawahnya',
+        svg: `<svg viewBox="0 0 160 120" class="w-36 h-28 mx-auto"><rect width="160" height="120" rx="14" fill="#FBEAE7"/><path d="M30 55 C30 30, 85 25, 130 38 C142 42, 138 62, 118 68 C90 76, 65 92, 42 96 C25 98, 28 75, 30 55 Z" fill="#B84A39" stroke="#1E354D" stroke-width="3"/><circle cx="82" cy="82" r="10" fill="#4D9E56" stroke="#1E354D" stroke-width="2"/></svg>`,
+        options: ['Ginjal', 'Paru-Paru', 'Hati', 'Kandung Kemih'],
+        ans: 2
+      },
+      {
+        title: 'Kelenjar Penghasil Keringat di Lapisan Dermis',
+        hint: 'Menyerap air dan garam dari kapiler lalu mengeluarkannya lewat pori-pori',
+        svg: `<svg viewBox="0 0 160 120" class="w-36 h-28 mx-auto"><rect width="160" height="120" rx="14" fill="#FDF0E1"/><rect x="25" y="25" width="110" height="20" fill="#F4C29F" stroke="#1E354D" stroke-width="2"/><rect x="25" y="45" width="110" height="55" fill="#E89B74" stroke="#1E354D" stroke-width="2"/><path d="M80 25 L80 75 C70 82, 92 88, 78 93" stroke="#2A6F97" stroke-width="4" fill="none"/></svg>`,
+        options: ['Glandula Sudorifera', 'Vesika Urinaria', 'Tubulus Distal', 'Bronkus'],
+        ans: 0
+      },
+      {
+        title: 'Kantung Penampung Urine Sementara',
+        hint: 'Menerima urine dari ureter sebelum dibuang keluar tubuh',
+        svg: `<svg viewBox="0 0 160 120" class="w-36 h-28 mx-auto"><rect width="160" height="120" rx="14" fill="#E3F2FA"/><path d="M55 20 L70 55 M105 20 L90 55" stroke="#E9C46A" stroke-width="5" stroke-linecap="round"/><ellipse cx="80" cy="75" rx="28" ry="22" fill="#F5C469" stroke="#1E354D" stroke-width="3"/></svg>`,
+        options: ['Pelvis Renalis', 'Kandung Kemih', 'Kantung Empedu', 'Trakea'],
+        ans: 1
+      }
+    ];
+
+    const puzzleBank = [
+      {
+        title: 'Urutan Pembentukan & Pengeluaran Urine',
+        correctOrder: [
+          '1. Filtrasi di Glomerulus (Urine Primer)',
+          '2. Reabsorpsi di Tubulus Proksimal (Urine Sekunder)',
+          '3. Augmentasi di Tubulus Distal (Urine Sesungguhnya)',
+          '4. Urine mengalir melewati Ureter menuju Kandung Kemih'
+        ]
+      },
+      {
+        title: 'Urutan Pengeluaran CO₂ dari Paru-Paru',
+        correctOrder: [
+          '1. Respirasi sel menghasilkan CO₂ dan uap air',
+          '2. Darah membawa CO₂ menuju kapiler paru-paru',
+          '3. Difusi gas CO₂ masuk ke dalam Alveolus',
+          '4. Udara keluar melewati Bronkus dan Trakea'
+        ]
+      },
+      {
+        title: 'Urutan Detoksifikasi & Perombakan di Hati',
+        correctOrder: [
+          '1. Sel darah merah tua dirombak di sel histiosit hati',
+          '2. Hemoglobin dipecah menjadi zat warna Bilirubin',
+          '3. Amonia beracun diubah hati menjadi Urea aman',
+          '4. Urea dialirkan darah menuju ginjal untuk dibuang'
+        ]
+      }
+    ];
+
+    function setGameScreenMode(mode) {
+      playTone('click');
+      state.gameScreenMode = mode;
+      const b1 = document.getElementById('modeBtn-1');
+      const b2 = document.getElementById('modeBtn-2');
+      if (mode === 1) {
+        b1.className = 'poster-btn px-4 py-2.5 rounded-xl bg-navyDark text-goldBanner font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer';
+        b2.className = 'poster-btn px-4 py-2.5 rounded-xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer';
+      } else {
+        b2.className = 'poster-btn px-4 py-2.5 rounded-xl bg-navyDark text-goldBanner font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer';
+        b1.className = 'poster-btn px-4 py-2.5 rounded-xl bg-white text-navyDark font-bold text-sm md:text-base flex items-center gap-2 cursor-pointer';
+      }
+      renderGameArena();
+    }
+
+    function selectMiniGame(gameKey) {
+      playTone('click');
+      state.currentMiniGame = gameKey;
+      document.querySelectorAll('.game-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-goldBanner');
+        btn.classList.add('bg-white');
+      });
+      const activeBtn = document.getElementById(`gameTab-${gameKey}`);
+      activeBtn.classList.remove('bg-white');
+      activeBtn.classList.add('bg-goldBanner');
+      renderGameArena();
+    }
+
+    // State internal permainan
+    let gamePlayers = {
+      p1: { score: 0, idx: 0, selectedSwap: null, currentPuzzle: [], puzzleIdx: 0, finished: false },
+      p2: { score: 0, idx: 0, selectedSwap: null, currentPuzzle: [], puzzleIdx: 0, finished: false },
+      ropePos: 0 // -5 (Tim Kiri Menang) s/d +5 (Tim Kanan Menang)
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function resetGameState() {
+      const p1Puz = puzzleBank[0];
+      const p2Puz = puzzleBank[1];
+      let p1Shuf = shuffleArray(p1Puz.correctOrder);
+      if (JSON.stringify(p1Shuf) === JSON.stringify(p1Puz.correctOrder)) p1Shuf.reverse();
+      let p2Shuf = shuffleArray(p2Puz.correctOrder);
+      if (JSON.stringify(p2Shuf) === JSON.stringify(p2Puz.correctOrder)) p2Shuf.reverse();
+
+      gamePlayers = {
+        p1: { score: 0, idx: 0, selectedSwap: null, currentPuzzle: p1Shuf, puzzleIdx: 0, finished: false },
+        p2: { score: 0, idx: 0, selectedSwap: null, currentPuzzle: p2Shuf, puzzleIdx: 1, finished: false },
+        ropePos: 0
+      };
+    }
+
+    function renderGameArena() {
+      resetGameState();
+      const arena = document.getElementById('gameArena');
+      const isDual = state.gameScreenMode === 2;
+
+      if (state.currentMiniGame === 'aducepat') {
+        renderQuickQuizArena(arena, isDual);
+      } else if (state.currentMiniGame === 'pilihgambar') {
+        renderImageQuizArena(arena, isDual);
+      } else if (state.currentMiniGame === 'puzzle') {
+        renderPuzzleArena(arena, isDual);
+      } else if (state.currentMiniGame === 'tariktambang') {
+        renderTugOfWarArena(arena, isDual);
+      }
+    }
+
+    /* ---------------- GAME 1: ADU CEPAT ---------------- */
+    function renderQuickQuizArena(arena, isDual) {
+      if (!isDual) {
+        arena.innerHTML = `
+          <div class="max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1.5 rounded-xl bg-navyDark text-goldBanner font-bold text-sm">⚡ Mode Solo: Adu Cepat</span>
+              <span class="px-4 py-1.5 rounded-xl bg-paruTeal text-white font-display font-bold text-lg">Skor: <span id="p1-score">0</span></span>
+            </div>
+            <div id="p1-board"></div>
+          </div>
+        `;
+        renderQuickQuizPlayer('p1');
+      } else {
+        arena.innerHTML = `
+          <div class="mb-3 text-center">
+            <span class="px-4 py-1 rounded-full bg-navyDark text-goldBanner text-xs font-extrabold uppercase">
+              ⚡ Mode 2 Layar PID: Tim Merah (Kiri) vs Tim Biru (Kanan) — Sentuh Jawabanmu Secepat Mungkin!
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Sisi Kiri: Tim Merah -->
+            <div class="border-4 border-hatiRed rounded-3xl p-4 bg-hatiLight/40">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display font-bold text-lg text-hatiRed">🔴 TIM MERAH (KIRI)</span>
+                <span class="px-3.5 py-1 rounded-xl bg-hatiRed text-white font-display font-bold text-lg">Skor: <span id="p1-score">0</span></span>
+              </div>
+              <div id="p1-board"></div>
+            </div>
+
+            <!-- Sisi Kanan: Tim Biru -->
+            <div class="border-4 border-ginjalBlue rounded-3xl p-4 bg-ginjalLight/40">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display font-bold text-lg text-ginjalBlue">🔵 TIM BIRU (KANAN)</span>
+                <span class="px-3.5 py-1 rounded-xl bg-ginjalBlue text-white font-display font-bold text-lg">Skor: <span id="p2-score">0</span></span>
+              </div>
+              <div id="p2-board"></div>
+            </div>
+          </div>
+        `;
+        renderQuickQuizPlayer('p1');
+        renderQuickQuizPlayer('p2');
+      }
+    }
+
+    function renderQuickQuizPlayer(playerKey) {
+      const p = gamePlayers[playerKey];
+      const board = document.getElementById(`${playerKey}-board`);
+      const qOffset = playerKey === 'p2' ? 5 : 0; // Soal berbeda agar tidak menyontek
+      const totalQ = 5;
+
+      if (p.idx >= totalQ) {
+        board.innerHTML = `
+          <div class="bg-white poster-border rounded-2xl p-6 text-center space-y-3">
+            <div class="text-4xl">🏆</div>
+            <h4 class="font-display text-2xl font-bold text-navyDark">Selesai!</h4>
+            <p class="font-bold text-slate-600">Skor Akhir: <span class="text-2xl text-paruTeal">${p.score}</span> / 500</p>
+            <button onclick="renderGameArena()" class="poster-btn px-5 py-2.5 rounded-xl bg-goldBanner text-navyDark font-bold text-sm cursor-pointer">
+              🔄 Main Lagi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quickQuizBank[(p.idx + qOffset) % quickQuizBank.length];
+      board.innerHTML = `
+        <div class="bg-white poster-border rounded-2xl p-4 space-y-3">
+          <div class="text-xs font-extrabold text-slate-400">Pertanyaan ${p.idx + 1} dari ${totalQ}</div>
+          <p class="font-bold text-navyDark text-base md:text-lg min-h-[56px]">${item.q}</p>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${item.options.map((opt, idx) => `
+              <button onclick="answerQuickQuiz('${playerKey}', ${idx}, ${item.ans})"
+                class="poster-btn w-full p-3.5 rounded-xl bg-posterBg hover:bg-goldBanner text-left font-bold text-navyDark text-sm md:text-base cursor-pointer">
+                ${String.fromCharCode(65 + idx)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerQuickQuiz(playerKey, chosenIdx, correctIdx) {
+      const p = gamePlayers[playerKey];
+      if (chosenIdx === correctIdx) {
+        playTone('correct');
+        p.score += 100;
+      } else {
+        playTone('wrong');
+      }
+      document.getElementById(`${playerKey}-score`).textContent = p.score;
+      p.idx++;
+      renderQuickQuizPlayer(playerKey);
+    }
+
+    /* ---------------- GAME 2: PILIHAN GAMBAR ---------------- */
+    function renderImageQuizArena(arena, isDual) {
+      if (!isDual) {
+        arena.innerHTML = `
+          <div class="max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3.5 py-1.5 rounded-xl bg-navyDark text-goldBanner font-bold text-sm">🖼️ Mode Solo: Tebak Anatomi</span>
+              <span class="px-4 py-1.5 rounded-xl bg-paruTeal text-white font-display font-bold text-lg">Skor: <span id="p1-score">0</span></span>
+            </div>
+            <div id="p1-board"></div>
+          </div>
+        `;
+        renderImageQuizPlayer('p1');
+      } else {
+        arena.innerHTML = `
+          <div class="mb-3 text-center">
+            <span class="px-4 py-1 rounded-full bg-navyDark text-goldBanner text-xs font-extrabold uppercase">
+              🖼️ Mode 2 Layar PID: Tebak Gambar Struktur & Organ Ekskresi
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="border-4 border-hatiRed rounded-3xl p-4 bg-hatiLight/40">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display font-bold text-lg text-hatiRed">🔴 TIM MERAH (KIRI)</span>
+                <span class="px-3.5 py-1 rounded-xl bg-hatiRed text-white font-display font-bold text-lg">Skor: <span id="p1-score">0</span></span>
+              </div>
+              <div id="p1-board"></div>
+            </div>
+            <div class="border-4 border-ginjalBlue rounded-3xl p-4 bg-ginjalLight/40">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display font-bold text-lg text-ginjalBlue">🔵 TIM BIRU (KANAN)</span>
+                <span class="px-3.5 py-1 rounded-xl bg-ginjalBlue text-white font-display font-bold text-lg">Skor: <span id="p2-score">0</span></span>
+              </div>
+              <div id="p2-board"></div>
+            </div>
+          </div>
+        `;
+        renderImageQuizPlayer('p1');
+        renderImageQuizPlayer('p2');
+      }
+    }
+
+    function renderImageQuizPlayer(playerKey) {
+      const p = gamePlayers[playerKey];
+      const board = document.getElementById(`${playerKey}-board`);
+      const offset = playerKey === 'p2' ? 2 : 0;
+      const totalQ = imageQuizBank.length;
+
+      if (p.idx >= totalQ) {
+        board.innerHTML = `
+          <div class="bg-white poster-border rounded-2xl p-6 text-center space-y-3">
+            <div class="text-4xl">🎯</div>
+            <h4 class="font-display text-2xl font-bold text-navyDark">Tebak Gambar Selesai!</h4>
+            <p class="font-bold text-slate-600">Skor Akhir: <span class="text-2xl text-paruTeal">${p.score}</span> / ${totalQ * 100}</p>
+            <button onclick="renderGameArena()" class="poster-btn px-5 py-2.5 rounded-xl bg-goldBanner text-navyDark font-bold text-sm cursor-pointer">
+              🔄 Main Lagi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = imageQuizBank[(p.idx + offset) % totalQ];
+      board.innerHTML = `
+        <div class="bg-white poster-border rounded-2xl p-4 space-y-3">
+          <div class="flex justify-between text-xs font-extrabold text-slate-400">
+            <span>Gambar ${p.idx + 1} / ${totalQ}</span>
+            <span>Petunjuk Anatomi</span>
+          </div>
+          <div class="p-2 rounded-2xl bg-posterBg border border-navyDark/20">
+            ${item.svg}
+          </div>
+          <div class="text-center">
+            <div class="font-extrabold text-navyDark text-sm md:text-base">${item.title}</div>
+            <div class="text-xs text-slate-500">${item.hint}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            ${item.options.map((opt, idx) => `
+              <button onclick="answerImageQuiz('${playerKey}', ${idx}, ${item.ans})"
+                class="poster-btn p-3 rounded-xl bg-posterBg hover:bg-goldBanner font-bold text-navyDark text-xs md:text-sm cursor-pointer">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerImageQuiz(playerKey, chosenIdx, correctIdx) {
+      const p = gamePlayers[playerKey];
+      if (chosenIdx === correctIdx) {
+        playTone('correct');
+        p.score += 100;
+      } else {
+        playTone('wrong');
+      }
+      document.getElementById(`${playerKey}-score`).textContent = p.score;
+      p.idx++;
+      renderImageQuizPlayer(playerKey);
+    }
+
+    /* ---------------- GAME 3: SUSUN PUZZLE URUTAN PROSES ---------------- */
+    function renderPuzzleArena(arena, isDual) {
+      if (!isDual) {
+        arena.innerHTML = `
+          <div class="max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3.5 py-1.5 rounded-xl bg-navyDark text-goldBanner font-bold text-sm">🧩 Susun Urutan Proses (Sentuh 2 Kartu untuk Menukar)</span>
+              <span class="px-4 py-1.5 rounded-xl bg-paruTeal text-white font-display font-bold">Skor: <span id="p1-score">0</span></span>
+            </div>
+            <div id="p1-board"></div>
+          </div>
+        `;
+        renderPuzzlePlayer('p1');
+      } else {
+        arena.innerHTML = `
+          <div class="mb-3 text-center">
+            <span class="px-4 py-1 rounded-full bg-navyDark text-goldBanner text-xs font-extrabold uppercase">
+              🧩 Mode 2 Layar PID: Sentuh 2 Kartu untuk Menukar Urutan Hingga Benar!
+            </span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="border-4 border-hatiRed rounded-3xl p-4 bg-hatiLight/40">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display font-bold text-lg text-hatiRed">🔴 TIM MERAH (KIRI)</span>
+                <span class="px-3.5 py-1 rounded-xl bg-hatiRed text-white font-display font-bold">Skor: <span id="p1-score">0</span></span>
+              </div>
+              <div id="p1-board"></div>
+            </div>
+            <div class="border-4 border-ginjalBlue rounded-3xl p-4 bg-ginjalLight/40">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-display font-bold text-lg text-ginjalBlue">🔵 TIM BIRU (KANAN)</span>
+                <span class="px-3.5 py-1 rounded-xl bg-ginjalBlue text-white font-display font-bold">Skor: <span id="p2-score">0</span></span>
+              </div>
+              <div id="p2-board"></div>
+            </div>
+          </div>
+        `;
+        renderPuzzlePlayer('p1');
+        renderPuzzlePlayer('p2');
+      }
+    }
+
+    function renderPuzzlePlayer(playerKey) {
+      const p = gamePlayers[playerKey];
+      const board = document.getElementById(`${playerKey}-board`);
+      const puzzleObj = puzzleBank[p.puzzleIdx % puzzleBank.length];
+
+      if (p.finished) {
+        board.innerHTML = `
+          <div class="bg-white poster-border rounded-2xl p-6 text-center space-y-3">
+            <div class="text-4xl">🎉</div>
+            <h4 class="font-display text-2xl font-bold text-paruTeal">Urutan Tepat!</h4>
+            <p class="text-sm font-semibold text-slate-600">${puzzleObj.title} berhasil disusun dengan benar!</p>
+            <button onclick="nextPuzzle('${playerKey}')" class="poster-btn px-5 py-2.5 rounded-xl bg-goldBanner text-navyDark font-bold text-sm cursor-pointer">
+              Puzzle Berikutnya ➡️
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      board.innerHTML = `
+        <div class="bg-white poster-border rounded-2xl p-4 space-y-3">
+          <div class="font-extrabold text-navyDark text-sm md:text-base text-center bg-amber-100 py-2 px-3 rounded-xl">
+            ${puzzleObj.title}
+          </div>
+          <p class="text-xs text-center text-slate-500">Tap/klik kartu pertama lalu tap kartu kedua untuk menukar posisinya</p>
+          <div class="space-y-2.5">
+            ${p.currentPuzzle.map((text, idx) => {
+              const isSelected = p.selectedSwap === idx;
+              return `
+                <button onclick="tapPuzzleItem('${playerKey}', ${idx})"
+                  class="poster-btn w-full p-3.5 rounded-xl text-left font-bold text-xs md:text-sm flex items-center gap-3 cursor-pointer ${isSelected ? 'bg-goldBanner text-navyDark ring-4 ring-navyDark' : 'bg-posterBg text-navyDark hover:bg-amber-50'}">
+                  <span class="w-7 h-7 rounded-lg bg-navyDark text-white flex items-center justify-center shrink-0 font-display">${idx + 1}</span>
+                  <span>${text}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <button onclick="checkPuzzle('${playerKey}')"
+            class="poster-btn w-full py-3 rounded-xl bg-paruTeal text-white font-display font-bold text-base cursor-pointer">
+            ✅ Periksa Susunan
+          </button>
+        </div>
+      `;
+    }
+
+    function tapPuzzleItem(playerKey, idx) {
+      playTone('click');
+      const p = gamePlayers[playerKey];
+      if (p.selectedSwap === null) {
+        p.selectedSwap = idx;
+      } else if (p.selectedSwap === idx) {
+        p.selectedSwap = null;
+      } else {
+        // Tukar posisi
+        const temp = p.currentPuzzle[p.selectedSwap];
+        p.currentPuzzle[p.selectedSwap] = p.currentPuzzle[idx];
+        p.currentPuzzle[idx] = temp;
+        p.selectedSwap = null;
+      }
+      renderPuzzlePlayer(playerKey);
+    }
+
+    function checkPuzzle(playerKey) {
+      const p = gamePlayers[playerKey];
+      const puzzleObj = puzzleBank[p.puzzleIdx % puzzleBank.length];
+      if (JSON.stringify(p.currentPuzzle) === JSON.stringify(puzzleObj.correctOrder)) {
+        playTone('win');
+        p.score += 150;
+        p.finished = true;
+        document.getElementById(`${playerKey}-score`).textContent = p.score;
+        renderPuzzlePlayer(playerKey);
+      } else {
+        playTone('wrong');
+        showModal('Urutan Belum Tepat', 'Perhatikan kembali nomor dan alur prosesnya, lalu tukar kartu hingga urut dari awal sampai akhir!', '🧩');
+      }
+    }
+
+    function nextPuzzle(playerKey) {
+      playTone('click');
+      const p = gamePlayers[playerKey];
+      p.puzzleIdx++;
+      p.finished = false;
+      p.selectedSwap = null;
+      const nextObj = puzzleBank[p.puzzleIdx % puzzleBank.length];
+      let shuf = shuffleArray(nextObj.correctOrder);
+      if (JSON.stringify(shuf) === JSON.stringify(nextObj.correctOrder)) shuf.reverse();
+      p.currentPuzzle = shuf;
+      renderPuzzlePlayer(playerKey);
+    }
+
+    /* ---------------- GAME 4: TARIK TAMBANG MENJAWAB SOAL ---------------- */
+    function renderTugOfWarArena(arena, isDual) {
+      arena.innerHTML = `
+        <div class="space-y-4">
+          <!-- Visual Arena Tarik Tambang Bersama -->
+          <div class="bg-gradient-to-b from-sky-100 to-amber-100 poster-border rounded-3xl p-4 overflow-hidden">
+            <div class="flex items-center justify-between text-xs md:text-sm font-extrabold mb-2">
+              <span class="px-3 py-1 rounded-full bg-hatiRed text-white">🔴 ${isDual ? 'TIM MERAH (KIRI)' : 'BOT TANTANGAN (KIRI)'}</span>
+              <span class="font-display text-base md:text-lg text-navyDark">🪢 TARIK TAMBANG IPA</span>
+              <span class="px-3 py-1 rounded-full bg-ginjalBlue text-white">🔵 ${isDual ? 'TIM BIRU (KANAN)' : 'KAMU (KANAN)'}</span>
+            </div>
+
+            <!-- Jalur Tali & Bendera Penanda -->
+            <div class="relative h-24 bg-white/80 rounded-2xl border-2 border-navyDark flex items-center justify-center overflow-hidden">
+              <!-- Garis Menang Kiri & Kanan -->
+              <div class="absolute left-[14%] top-0 bottom-0 w-1.5 bg-hatiRed/70"></div>
+              <div class="absolute right-[14%] top-0 bottom-0 w-1.5 bg-ginjalBlue/70"></div>
+              <div class="absolute left-1/2 top-0 bottom-0 w-0.5 border-l-2 border-dashed border-slate-400"></div>
+
+              <!-- Grup Tali & Karakter Bergerak -->
+              <div id="ropeGroup" class="rope-animate flex items-center transition-all duration-300" style="transform: translateX(0px);">
+                <span class="text-3xl md:text-4xl">🧍‍♂️🔴</span>
+                <div class="w-40 md:w-64 h-3 bg-amber-700 border-y-2 border-navyDark relative flex items-center justify-center">
+                  <!-- Bendera Tengah -->
+                  <div class="w-5 h-8 bg-goldBanner border-2 border-navyDark -mt-4 rounded-t-sm"></div>
+                </div>
+                <span class="text-3xl md:text-4xl">🔵🧍‍♀️</span>
+              </div>
+            </div>
+            <div class="text-center text-xs font-bold text-slate-600 mt-2" id="tugStatusText">
+              Jawab soal dengan benar untuk menarik bendera melewati garis batas lawan!
+            </div>
+          </div>
+
+          <!-- Panel Soal Tarik Tambang -->
+          <div id="tugPanels" class="grid grid-cols-1 ${isDual ? 'md:grid-cols-2' : 'max-w-xl mx-auto'} gap-4">
+            ${isDual ? `
+              <div class="border-4 border-hatiRed rounded-3xl p-4 bg-hatiLight/40">
+                <div class="font-display font-bold text-hatiRed mb-2">🔴 Panel Tim Merah</div>
+                <div id="tug-p1"></div>
+              </div>
+              <div class="border-4 border-ginjalBlue rounded-3xl p-4 bg-ginjalLight/40">
+                <div class="font-display font-bold text-ginjalBlue mb-2">🔵 Panel Tim Biru</div>
+                <div id="tug-p2"></div>
+              </div>
+            ` : `
+              <div class="border-4 border-ginjalBlue rounded-3xl p-4 bg-ginjalLight/40">
+                <div class="font-display font-bold text-ginjalBlue mb-2">🔵 Jawab Cepat untuk Menarik Tali ke Kanan!</div>
+                <div id="tug-p2"></div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      if (isDual) renderTugQuestion('p1', true);
+      renderTugQuestion('p2', isDual);
+    }
+
+    function renderTugQuestion(playerKey, isDual) {
+      const container = document.getElementById(`tug-${playerKey}`);
+      if (!container) return;
+      const p = gamePlayers[playerKey];
+      const offset = playerKey === 'p1' ? 0 : 4;
+      const item = quickQuizBank[(p.idx + offset) % quickQuizBank.length];
+
+      container.innerHTML = `
+        <div class="bg-white poster-border rounded-2xl p-4 space-y-3">
+          <p class="font-bold text-navyDark text-sm md:text-base">${item.q}</p>
+          <div class="grid grid-cols-1 gap-2">
+            ${item.options.map((opt, idx) => `
+              <button onclick="handleTugAnswer('${playerKey}', ${idx}, ${item.ans}, ${isDual})"
+                class="poster-btn w-full p-3 rounded-xl bg-posterBg hover:bg-goldBanner text-left font-bold text-navyDark text-xs md:text-sm cursor-pointer">
+                ${String.fromCharCode(65 + idx)}. ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTugAnswer(playerKey, chosenIdx, correctIdx, isDual) {
+      const p = gamePlayers[playerKey];
+      const isCorrect = chosenIdx === correctIdx;
+
+      if (isCorrect) {
+        playTone('correct');
+        // p1 menarik ke kiri (-1), p2 menarik ke kanan (+1)
+        gamePlayers.ropePos += (playerKey === 'p1' ? -1 : 1);
+      } else {
+        playTone('wrong');
+        // Jawaban salah menguntungkan lawan
+        gamePlayers.ropePos += (playerKey === 'p1' ? 1 : -1);
+      }
+
+      const ropeEl = document.getElementById('ropeGroup');
+      if (ropeEl) {
+        ropeEl.style.transform = `translateX(${gamePlayers.ropePos * 32}px)`;
+      }
+
+      // Cek pemenang (batas -4 atau +4)
+      if (gamePlayers.ropePos <= -4 || gamePlayers.ropePos >= 4) {
+        playTone('win');
+        const winner = gamePlayers.ropePos <= -4
+          ? (isDual ? '🔴 TIM MERAH (KIRI) MENANG!' : '🔴 BOT MENANG! Coba Lagi!')
+          : (isDual ? '🔵 TIM BIRU (KANAN) MENANG!' : '🔵 SELAMAT! KAMU MENANG TARIK TAMBANG!');
+
+        document.getElementById('tugPanels').innerHTML = `
+          <div class="col-span-full bg-white poster-border rounded-3xl p-8 text-center space-y-4">
+            <div class="text-5xl">🏆</div>
+            <h3 class="font-display text-3xl font-bold text-navyDark">${winner}</h3>
+            <button onclick="renderGameArena()" class="poster-btn px-6 py-3.5 rounded-2xl bg-goldBanner text-navyDark font-display font-bold text-lg cursor-pointer">
+              🔄 Main Tarik Tambang Lagi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      p.idx++;
+      renderTugQuestion(playerKey, isDual);
+    }
+
+    /* ========================================================================
+       7. SOAL LATIHAN (10 PILIHAN GANDA + 5 ISIAN SINGKAT)
+       ======================================================================== */
+    const mcqQuestions = [
+      {
+        q: 'Sistem ekskresi pada manusia berfungsi untuk mengeluarkan zat sisa metabolisme yang tidak lagi diperlukan tubuh agar tercapai kondisi keseimbangan dalam tubuh yang disebut...',
+        options: ['Respirasi', 'Homeostasis', 'Fotosintesis', 'Transpirasi'],
+        ans: 1,
+        explanation: 'Homeostasis adalah kemampuan tubuh menjaga keseimbangan kondisi internal dengan membuang zat sisa metabolisme.'
+      },
+      {
+        q: 'Perhatikan urutan proses pembentukan urine di dalam nefron ginjal berikut ini! Urutan yang benar adalah...',
+        options: [
+          'Reabsorpsi → Filtrasi → Augmentasi',
+          'Augmentasi → Reabsorpsi → Filtrasi',
+          'Filtrasi → Reabsorpsi → Augmentasi',
+          'Filtrasi → Augmentasi → Reabsorpsi'
+        ],
+        ans: 2,
+        explanation: 'Pembentukan urine dimulai dari Filtrasi (glomerulus), dilanjutkan Reabsorpsi (tubulus proksimal), dan terakhir Augmentasi (tubulus distal).'
+      },
+      {
+        q: 'Proses penyaringan darah yang terjadi pada bagian glomerulus menghasilkan...',
+        options: ['Urine Primer', 'Urine Sekunder', 'Urine Sesungguhnya', 'Cairan Empedu'],
+        ans: 0,
+        explanation: 'Filtrasi darah di glomerulus menyaring sel darah dan protein sehingga menghasilkan filtrat glomerulus atau Urine Primer.'
+      },
+      {
+        q: 'Apabila dalam urine seseorang ditemukan kandungan glukosa, maka kemungkinan besar terjadi kerusakan pada bagian nefron yaitu...',
+        options: ['Glomerulus', 'Tubulus Kontortus Proksimal', 'Tubulus Kontortus Distal', 'Pelvis Renalis'],
+        ans: 1,
+        explanation: 'Penyerapan kembali (reabsorpsi) zat-zat yang masih berguna seperti glukosa terjadi di Tubulus Kontortus Proksimal.'
+      },
+      {
+        q: 'Saluran yang berfungsi mengalirkan urine dari pelvis ginjal menuju kandung kemih (vesika urinaria) adalah...',
+        options: ['Uretra', 'Ureter', 'Trakea', 'Bronkiolus'],
+        ans: 1,
+        explanation: 'Ureter adalah sepasang saluran yang menghubungkan ginjal menuju kandung kemih.'
+      },
+      {
+        q: 'Paru-paru berperan sebagai organ ekskresi karena mengeluarkan zat sisa metabolisme sel berupa...',
+        options: ['Oksigen dan Nitrogen', 'Urea dan Garam Mineral', 'Karbondioksida (CO₂) dan Uap Air (H₂O)', 'Bilirubin dan Biliverdin'],
+        ans: 2,
+        explanation: 'Respirasi sel menghasilkan zat sisa CO₂ dan H₂O yang berdifusi di alveolus paru-paru dan dikeluarkan saat mengembuskan napas.'
+      },
+      {
+        q: 'Pertukaran gas oksigen dan difusi karbondioksida di dalam paru-paru berlangsung pada bagian...',
+        options: ['Trakea', 'Bronkus', 'Alveolus', 'Korteks'],
+        ans: 2,
+        explanation: 'Alveolus memiliki dinding sangat tipis dan kaya kapiler darah sehingga ideal untuk proses difusi gas.'
+      },
+      {
+        q: 'Di dalam hati, sel darah merah (eritrosit) yang sudah tua dan rusak dirombak oleh sel khusus yang disebut...',
+        options: ['Sel Histiosit', 'Sel Nefron', 'Sel Epidermis', 'Sel Glomerulus'],
+        ans: 0,
+        explanation: 'Sel histiosit di dalam hati merombak eritrosit tua dan memecah hemoglobin menjadi zat warna empedu (bilirubin & biliverdin).'
+      },
+      {
+        q: 'Hati berperan penting dalam proses detoksifikasi racun, yaitu mengubah zat berbahaya berupa amonia menjadi...',
+        options: ['Glukosa', 'Urea', 'Asam Amino', 'Karbondioksida'],
+        ans: 1,
+        explanation: 'Hati mengubah amonia (NH₃) yang beracun menjadi Urea yang lebih aman untuk dialirkan ke ginjal dan dibuang lewat urine.'
+      },
+      {
+        q: 'Kelenjar keringat (Glandula Sudorifera) yang menyerap air, garam mineral, dan sedikit urea dari pembuluh darah kapiler terletak pada lapisan...',
+        options: ['Epidermis', 'Dermis', 'Korteks', 'Medula'],
+        ans: 1,
+        explanation: 'Kelenjar keringat berada di lapisan Dermis (kulit jangat) dan mengeluarkan keringat melalui pori-pori di epidermis.'
+      }
+    ];
+
+    const essayQuestions = [
+      {
+        q: 'Tahap penyaringan darah di glomerulus yang menghasilkan urine primer disebut tahap...',
+        keywords: ['filtrasi'],
+        answerDisplay: 'Filtrasi'
+      },
+      {
+        q: 'Gelembung-gelembung udara halus di dalam paru-paru yang menjadi tempat difusi gas CO₂ dan uap air adalah...',
+        keywords: ['alveolus', 'alveoli'],
+        answerDisplay: 'Alveolus'
+      },
+      {
+        q: 'Zat warna empedu hasil perombakan hemoglobin di hati yang memberi warna kuning pada urine dan feses adalah...',
+        keywords: ['bilirubin', 'biliverdin', 'urobilin'],
+        answerDisplay: 'Bilirubin (atau Biliverdin)'
+      },
+      {
+        q: 'Zat sisa hasil detoksifikasi amonia di dalam hati yang kemudian dibuang bersama urine melalui ginjal adalah...',
+        keywords: ['urea'],
+        answerDisplay: 'Urea'
+      },
+      {
+        q: 'Zat sisa yang dikeluarkan oleh kelenjar keringat (99% terdiri atas air, garam mineral, dan urea) melalui pori-pori kulit adalah...',
+        keywords: ['keringat'],
+        answerDisplay: 'Keringat'
+      }
+    ];
+
+    function renderQuizQuestions() {
+      const mcqContainer = document.getElementById('mcqContainer');
+      mcqContainer.innerHTML = mcqQuestions.map((item, qIdx) => `
+        <div id="mcq-card-${qIdx}" class="p-4 md:p-5 rounded-2xl bg-white border-2 border-navyDark/25">
+          <div class="font-bold text-navyDark text-sm md:text-base mb-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-navyDark text-white text-xs mr-2">No. ${qIdx + 1}</span>
+            ${item.q}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${item.options.map((opt, optIdx) => `
+              <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-slate-200 hover:border-navyDark bg-posterBg/40 cursor-pointer transition">
+                <input type="radio" name="mcq-${qIdx}" value="${optIdx}" class="w-5 h-5 accent-navyDark shrink-0" />
+                <span class="text-sm font-semibold text-slate-800">${String.fromCharCode(65 + optIdx)}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="mcq-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-xs md:text-sm font-semibold"></div>
+        </div>
+      `).join('');
+
+      const essayContainer = document.getElementById('essayContainer');
+      essayContainer.innerHTML = essayQuestions.map((item, eIdx) => `
+        <div id="essay-card-${eIdx}" class="p-4 md:p-5 rounded-2xl bg-white border-2 border-navyDark/25">
+          <div class="font-bold text-navyDark text-sm md:text-base mb-2.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg bg-hatiRed text-white text-xs mr-2">Isian ${eIdx + 1}</span>
+            ${item.q}
+          </div>
+          <input type="text" id="essay-input-${eIdx}" placeholder="Ketik jawaban singkatmu di sini..."
+            class="w-full md:w-2/3 px-4 py-3 rounded-xl border-2 border-navyDark bg-posterBg/50 font-bold text-navyDark focus:outline-none focus:ring-4 focus:ring-goldBanner text-sm md:text-base" />
+          <div id="essay-feedback-${eIdx}" class="hidden mt-3 p-3 rounded-xl text-xs md:text-sm font-semibold"></div>
+        </div>
+      `).join('');
+    }
+
+    function submitQuiz() {
+      // Validasi apakah semua soal sudah diisi
+      let unanswered = 0;
+      mcqQuestions.forEach((_, idx) => {
+        if (!document.querySelector(`input[name="mcq-${idx}"]:checked`)) unanswered++;
+      });
+      essayQuestions.forEach((_, idx) => {
+        if (!document.getElementById(`essay-input-${idx}`).value.trim()) unanswered++;
+      });
+
+      if (unanswered > 0) {
+        showModal('Masih Ada Soal Kosong', `Terdapat ${unanswered} soal yang belum kamu jawab. Silakan lengkapi terlebih dahulu sebelum dikumpulkan!`, '📝');
+        return;
+      }
+
+      let mcqCorrect = 0;
+      mcqQuestions.forEach((item, idx) => {
+        const chosen = parseInt(document.querySelector(`input[name="mcq-${idx}"]:checked`).value, 10);
+        const fb = document.getElementById(`mcq-feedback-${idx}`);
+        const card = document.getElementById(`mcq-card-${idx}`);
+        fb.classList.remove('hidden');
+
+        if (chosen === item.ans) {
+          mcqCorrect++;
+          card.classList.replace('border-navyDark/25', 'border-paruTeal');
+          fb.className = 'mt-3 p-3 rounded-xl text-xs md:text-sm font-semibold bg-paruLight text-paruTeal';
+          fb.innerHTML = `✅ <strong>Benar!</strong> ${item.explanation}`;
+        } else {
+          card.classList.replace('border-navyDark/25', 'border-hatiRed');
+          fb.className = 'mt-3 p-3 rounded-xl text-xs md:text-sm font-semibold bg-hatiLight text-hatiRed';
+          fb.innerHTML = `❌ <strong>Kurang Tepat.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.ans)}. ${item.options[item.ans]}</strong>. (${item.explanation})`;
+        }
+      });
+
+      let essayCorrect = 0;
+      essayQuestions.forEach((item, idx) => {
+        const userAns = document.getElementById(`essay-input-${idx}`).value.trim().toLowerCase();
+        const fb = document.getElementById(`essay-feedback-${idx}`);
+        const card = document.getElementById(`essay-card-${idx}`);
+        fb.classList.remove('hidden');
+
+        const isMatch = item.keywords.some(kw => userAns.includes(kw));
+        if (isMatch) {
+          essayCorrect++;
+          card.classList.replace('border-navyDark/25', 'border-paruTeal');
+          fb.className = 'mt-3 p-3 rounded-xl text-xs md:text-sm font-semibold bg-paruLight text-paruTeal';
+          fb.innerHTML = `✅ <strong>Benar!</strong> Kunci jawaban: <strong>${item.answerDisplay}</strong>.`;
+        } else {
+          card.classList.replace('border-navyDark/25', 'border-hatiRed');
+          fb.className = 'mt-3 p-3 rounded-xl text-xs md:text-sm font-semibold bg-hatiLight text-hatiRed';
+          fb.innerHTML = `❌ <strong>Kurang Tepat.</strong> Kunci jawaban: <strong>${item.answerDisplay}</strong>.`;
+        }
+      });
+
+      // Bobot: PG (10 x 6 = 60 poin) + Isian (5 x 8 = 40 poin) = 100 poin
+      const finalScore = (mcqCorrect * 6) + (essayCorrect * 8);
+      state.quizScore = finalScore;
+      document.getElementById('refStudentScore').textContent = `${finalScore} / 100`;
+
+      let predicate = 'Terus Semangat Belajar!';
+      if (finalScore >= 90) predicate = 'Istimewa! Menguasai Materi dengan Sangat Baik 🏆';
+      else if (finalScore >= 75) predicate = 'Bagus! Sudah Melampaui Kriteria Ketuntasan 🌟';
+      else if (finalScore >= 60) predicate = 'Cukup Baik, Pelajari Kembali Bagian yang Salah 👍';
+
+      document.getElementById('resultPredicate').textContent = predicate;
+      document.getElementById('resultDetailText').textContent =
+        `Pilihan Ganda Benar: ${mcqCorrect}/10 soal • Isian Singkat Benar: ${essayCorrect}/5 soal`;
+      document.getElementById('finalScoreNumber').textContent = finalScore;
+
+      const resultBox = document.getElementById('quizResultBox');
+      resultBox.classList.remove('hidden');
+      playTone('win');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      playTone('click');
+      document.getElementById('quizResultBox').classList.add('hidden');
+      renderQuizQuestions();
+    }
+
+    /* ========================================================================
+       8. REFLEKSI PEMBELAJARAN
+       ======================================================================== */
+    function saveReflection() {
+      const q1 = document.getElementById('refQ1').value.trim();
+      const q2 = document.getElementById('refQ2').value.trim();
+      const q3 = document.getElementById('refQ3').value.trim();
+
+      if (!q1 || !q2 || !q3) {
+        showModal('Refleksi Belum Lengkap', 'Silakan isi ketiga kolom refleksi dan komitmen hidup sehat terlebih dahulu.', '✍️');
+        return;
+      }
+
+      playTone('win');
+      const banner = document.getElementById('savedReflectionBanner');
+      banner.classList.remove('hidden');
+      showModal('Refleksi Tersimpan', 'Hebat! Jurnal refleksi belajarmu berhasil disimpan. Kamu dapat mencetak kartu refleksi ini menggunakan tombol Cetak di bagian atas.', '🌟');
+    }
+  </script>
+</body>
+</html>
